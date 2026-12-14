@@ -391,5 +391,19 @@
 	"account.donations.older": "For older receipts, call 831.648.4880.",
 	"account.donorContact.heading": "Your donor relations contact",
 	"account.home.savings3": "membership costs",
-	"account.membership.detailsHeading": "Membership details"
+	"account.membership.detailsHeading": "Membership details",
+	"account.home.effects.label": "Ocean effects",
+	"account.home.effects.short": "Effects:",
+	"account.home.effects.min": "Calm",
+	"account.home.effects.max": "Immersive",
+	"account.home.effects.level0": "Still water",
+	"account.home.effects.level1": "Gentle ripples",
+	"account.home.effects.level2": "Making waves",
+	"account.home.effects.level3": "Full immersion",
+	"account.home.effects.desc0": "No movement. Just your exhibit, nice and calm.",
+	"account.home.effects.desc1": "A little light and slow movement in the background.",
+	"account.home.effects.desc2": "Drifting light and gentle animation across the page.",
+	"account.home.effects.desc3": "Everything on. Dive right in.",
+	"account.home.effects.reduced": "Your device is set to reduce motion, so we've started you on Still water.",
+	"account.home.effects.remember": "We'll remember your setting on this device."
 }

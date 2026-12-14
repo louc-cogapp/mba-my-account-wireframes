@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useId, useState } from "react";
 import AccountShell, { mainSite } from "@/components/account/AccountShell";
 import { CardModal } from "@/components/account/MembershipBits";
 import {
@@ -70,8 +70,77 @@ function LapsedBanner({ persona }: { persona: Persona }) {
 	);
 }
 
+const EFFECT_LEVELS = [0, 1, 2, 3] as const;
+
+/**
+ * Slider that turns the exhibit's visual effects up or down.
+ * Starts at the lowest level when the device asks for reduced motion.
+ */
+function EffectsSlider({
+	level,
+	onChange,
+	reduced,
+}: {
+	level: number;
+	onChange: (level: number) => void;
+	reduced: boolean;
+}) {
+	const id = useId();
+	return (
+		<ScopeMark label="Effects slider">
+			<div className="mt-4 border border-gray-300 p-4">
+				<div className="flex flex-wrap items-baseline justify-between gap-2">
+					<label htmlFor={id} className="font-mono text-meta font-medium">
+						{t("account.home.effects.label")}
+					</label>
+					<span aria-hidden="true" className="font-mono text-meta">
+						{t(`account.home.effects.level${level}`)}
+					</span>
+				</div>
+				<input
+					id={id}
+					type="range"
+					min={0}
+					max={3}
+					step={1}
+					value={level}
+					onChange={(e) => onChange(Number(e.target.value))}
+					aria-valuetext={t(`account.home.effects.level${level}`)}
+					aria-describedby={`${id}-desc`}
+					className="mt-3 w-full accent-gray-800"
+				/>
+				<div
+					aria-hidden="true"
+					className="mt-1 flex justify-between font-mono text-label text-gray-500"
+				>
+					<span>{t("account.home.effects.min")}</span>
+					<span>{t("account.home.effects.max")}</span>
+				</div>
+				<p id={`${id}-desc`} className="mt-3 font-mono text-meta text-gray-600">
+					{t(`account.home.effects.desc${level}`)}
+				</p>
+				<p className="mt-1 font-mono text-label text-gray-500">
+					{reduced
+						? t("account.home.effects.reduced")
+						: t("account.home.effects.remember")}
+				</p>
+			</div>
+		</ScopeMark>
+	);
+}
+
 function Greeting({ persona }: { persona: Persona }) {
 	const [fav] = useFavourite();
+	const [reduced, setReduced] = useState(false);
+	const [level, setLevel] = useState<number>(EFFECT_LEVELS[2]);
+
+	useEffect(() => {
+		const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+		if (mq.matches) {
+			setReduced(true);
+			setLevel(0);
+		}
+	}, []);
 	const href = useAccountHref();
 	const exhibit = exhibits.find((e) => e.key === fav) ?? exhibits[0];
 
@@ -91,7 +160,7 @@ function Greeting({ persona }: { persona: Persona }) {
 				<ScopeMark label="Favourite exhibit">
 					<ImagePlaceholder
 						aspect="16/7"
-						label={`[${t("account.home.heroFor")} ${exhibit.name}]`}
+						label={`[${t("account.home.heroFor")} ${exhibit.name} · ${t("account.home.effects.short")} ${t(`account.home.effects.level${level}`)}]`}
 						className="border border-gray-300 lg:max-h-72 lg:w-full"
 					/>
 					<div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -115,6 +184,7 @@ function Greeting({ persona }: { persona: Persona }) {
 						</Link>
 					</div>
 				</ScopeMark>
+				<EffectsSlider level={level} onChange={setLevel} reduced={reduced} />
 			</div>
 		</WireframeSection>
 	);

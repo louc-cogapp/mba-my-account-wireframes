@@ -49,6 +49,10 @@ export const scope: Record<string, ScopeEntry> = {
 		mvp: false,
 		note: "Delight: launch candidate. Visual treatment in design phase",
 	},
+	"account-home/Effects slider": {
+		mvp: false,
+		note: "Delight: controls exhibit visual effects (design phase). Starts at lowest level with reduced motion",
+	},
 	"account-home/Lapsed banner": {
 		mvp: true,
 		note: "Membership card story AC5",
