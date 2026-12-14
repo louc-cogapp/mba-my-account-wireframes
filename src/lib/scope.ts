@@ -181,6 +181,59 @@ export const scope: Record<string, ScopeEntry> = {
 		note: "R-16 possible fast follower",
 	},
 
+	// ── Signed out ─────────────────────────────────────────────────────
+	"sign-up/Checkout choice": {
+		mvp: true,
+		note: "Account creation story: create an account mid-order",
+	},
+	"sign-up/Sign-up form": {
+		mvp: true,
+		note: "Account creation story. Custom form on the site assumed, not Auth0 hosted page",
+	},
+	"sign-up/Social sign-up": {
+		mvp: true,
+		note: "Google and Facebook. Apple out of scope",
+	},
+	"sign-up/Optional details": {
+		mvp: true,
+		note: "Story lists address and phone. Shown as optional to cut friction; confirm Salesforce matching needs",
+	},
+	"sign-up/reCAPTCHA challenge": {
+		mvp: true,
+		note: "AC5: only shown when the reCAPTCHA score is low",
+	},
+	"sign-up/Verify email": {
+		mvp: true,
+		note: "Code assumed, link as fallback. AC4 mentions links",
+	},
+	"sign-up/Resend limit": {
+		mvp: true,
+		note: "AC4: repeated requests are limited",
+	},
+	"sign-up/Social follow-up": { mvp: true },
+	"sign-up/Account ready": {
+		mvp: true,
+		note: "AC1 and AC3: back to checkout with the cart, or order shows in account",
+	},
+	"sign-in/Sign-in form": { mvp: true },
+	"sign-in/Social sign-in": { mvp: true },
+	"sign-in/Return to checkout": { mvp: true, note: "R-04" },
+	"password-reset/Request reset": { mvp: true },
+	"password-reset/Reset email sent": { mvp: true },
+	"password-reset/Set new password": { mvp: true },
+	"password-reset/Password changed": { mvp: true },
+	"setting-up-account/Holding message": {
+		mvp: true,
+		note: "Draft membership flow: Salesforce record not there yet",
+	},
+	"sign-up-emails/New account": { mvp: true, note: "AC2" },
+	"sign-up-emails/Email already has an account": { mvp: true, note: "AC2" },
+	"sign-up-emails/Member who never set a password": {
+		mvp: true,
+		note: "Decision needed",
+	},
+	"sign-up-emails/Password reset": { mvp: true },
+
 	// ── Accessibility statement ────────────────────────────────────────
 	"accessibility-statement/Statement": { mvp: true },
 	"accessibility-statement/Features": { mvp: true },

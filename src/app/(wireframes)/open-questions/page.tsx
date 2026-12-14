@@ -54,6 +54,12 @@ const decisions: Item[] = [
 
 const inconsistencies: Item[] = [
 	{
+		title: "Verification: link or code",
+		detail:
+			"AC4 talks about 'requests for links'. The wireframes use a 6-digit code with the link as a fallback, because a link opened mid-checkout on a phone often lands in the email app's browser and loses the cart.",
+		refs: "Account creation story AC4",
+	},
+	{
 		title: "Email changes: self-service or approved?",
 		detail:
 			"The Jira profile story lets guests change email with a verification link and no staff review. R-11B says email changes need Membership approval. The journey flowchart shows self-service (Auth0 > Salesforce > Ticketure). Wireframes assume approval via a message.",
@@ -104,6 +110,28 @@ const inconsistencies: Item[] = [
 ];
 
 const questions: Item[] = [
+	{
+		title: "Custom sign-up forms or Auth0's hosted page?",
+		detail:
+			"The wireframes assume custom forms on the site. Auth0 Universal Login limits layout, the mid-checkout return and the order-confirmation version.",
+	},
+	{
+		title: "Does Salesforce need address and phone at sign-up?",
+		detail:
+			"The story lists them as sign-up fields. The wireframes make them optional to keep sign-up short. Confirm whether Salesforce matching needs them.",
+		refs: "Account creation story",
+	},
+	{
+		title: "Members whose account was created for them",
+		detail:
+			"If a member who never set a password tries to sign up, the wireframes send a 'Set my password' email rather than 'You already have an account'.",
+		refs: "Draft membership flow, AC2",
+	},
+	{
+		title: "Can Ticketure keep the cart across sign-in?",
+		detail:
+			"Sign-up and sign-in mid-checkout assume the cart survives and people return to it (AC1, R-04).",
+	},
 	{
 		title: "Reservations vs RSVPs",
 		detail:

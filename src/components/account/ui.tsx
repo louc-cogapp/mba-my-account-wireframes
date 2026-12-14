@@ -205,6 +205,8 @@ export function Field({
 	type = "text",
 	hint,
 	autoComplete,
+	error,
+	readOnly,
 }: {
 	id: string;
 	label: string;
@@ -212,7 +214,12 @@ export function Field({
 	type?: string;
 	hint?: string;
 	autoComplete?: string;
+	error?: string;
+	readOnly?: boolean;
 }) {
+	const describedBy = [hint ? `${id}-hint` : "", error ? `${id}-error` : ""]
+		.filter(Boolean)
+		.join(" ");
 	return (
 		<div className="flex flex-col gap-1">
 			<label htmlFor={id} className="font-mono text-meta font-medium">
@@ -228,9 +235,17 @@ export function Field({
 				type={type}
 				defaultValue={defaultValue}
 				autoComplete={autoComplete}
-				aria-describedby={hint ? `${id}-hint` : undefined}
-				className="border border-gray-400 px-3 py-2 font-mono text-body"
+				readOnly={readOnly}
+				aria-describedby={describedBy || undefined}
+				aria-invalid={error ? true : undefined}
+				className={`border px-3 py-2 font-mono text-body ${error ? "border-2 border-gray-900" : "border-gray-400"} ${readOnly ? "bg-gray-100" : ""}`}
 			/>
+			{error && (
+				<p id={`${id}-error`} className="font-mono text-meta font-medium">
+					<span aria-hidden="true">! </span>
+					{error}
+				</p>
+			)}
 		</div>
 	);
 }

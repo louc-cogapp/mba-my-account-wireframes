@@ -75,6 +75,40 @@ export const pages: WireframePage[] = [
 		status: "wip",
 	},
 	{
+		id: "sign-up",
+		title: "Signed out: Sign up",
+		description:
+			"Account creation from the header, mid-checkout and the order confirmation page, with verification, errors and limits",
+		status: "wip",
+	},
+	{
+		id: "sign-in",
+		title: "Signed out: Sign in",
+		description:
+			"Sign in with email or Google/Facebook, including mid-checkout with the guest option",
+		status: "wip",
+	},
+	{
+		id: "password-reset",
+		title: "Signed out: Password reset",
+		description: "Request, check email, choose a new password, expired link",
+		status: "wip",
+	},
+	{
+		id: "setting-up-account",
+		title: "Signed out: Account being set up",
+		description:
+			"Holding page when someone signs in before Salesforce has their record",
+		status: "wip",
+	},
+	{
+		id: "sign-up-emails",
+		title: "Signed out: Account emails",
+		description:
+			"New account code, already have an account, member who never set a password, password reset",
+		status: "wip",
+	},
+	{
 		id: "open-questions",
 		title: "Assumptions and open questions",
 		description:
@@ -125,6 +159,17 @@ export const navigation: NavNode[] = [
 			{ label: "Orders", href: "/account-orders" },
 			{ label: "Events", href: "/account-events" },
 			{ label: "Profile", href: "/account-profile" },
+		],
+	},
+	{
+		label: "Signed out",
+		href: "",
+		children: [
+			{ label: "Sign up", href: "/sign-up" },
+			{ label: "Sign in", href: "/sign-in" },
+			{ label: "Password reset", href: "/password-reset" },
+			{ label: "Account being set up", href: "/setting-up-account" },
+			{ label: "Account emails", href: "/sign-up-emails" },
 		],
 	},
 	{ label: "Open questions", href: "/open-questions" },
