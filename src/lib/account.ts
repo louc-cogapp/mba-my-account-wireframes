@@ -1,0 +1,829 @@
+/**
+ * Mock data for the My Account wireframes.
+ *
+ * Each persona is a test account that shows a different state of
+ * My Account. The persona switcher (wireframe chrome) sets `?persona=`.
+ * All names, numbers and dates are invented. "Today" is 14 Dec 2026.
+ */
+
+// ── Membership tiers (from the Become a member page) ────────────────
+
+export type TierKey =
+	| "student"
+	| "senior"
+	| "individual"
+	| "family"
+	| "ocean-advocate";
+
+export interface Tier {
+	key: TierKey;
+	name: string;
+	price: number;
+	summary: string[];
+	upgradeTo?: TierKey;
+}
+
+export const tiers: Record<TierKey, Tier> = {
+	"ocean-advocate": {
+		key: "ocean-advocate",
+		name: "Ocean Advocate",
+		price: 500,
+		summary: [
+			"Two designated adults",
+			"Your children or grandchildren (ages 5-21)",
+			"Two transferable guest cards",
+			"Invitations to special exhibit previews and exclusive donor events",
+			"Complimentary passes for a behind-the-scenes tour",
+		],
+	},
+	family: {
+		key: "family",
+		name: "Family",
+		price: 295,
+		summary: [
+			"Two designated adults",
+			"Your children or grandchildren (ages 5-21)",
+			"No transferable guest cards",
+		],
+		upgradeTo: "ocean-advocate",
+	},
+	individual: {
+		key: "individual",
+		name: "Individual",
+		price: 125,
+		summary: [
+			"One designated adult",
+			"No children or grandchildren included",
+			"No transferable guest cards",
+		],
+		upgradeTo: "family",
+	},
+	senior: {
+		key: "senior",
+		name: "Senior",
+		price: 95,
+		summary: [
+			"One designated adult (age 70+), or two adults 70+ for $190",
+			"No children or grandchildren included",
+			"No transferable guest cards",
+		],
+		upgradeTo: "family",
+	},
+	student: {
+		key: "student",
+		name: "Student",
+		price: 75,
+		summary: [
+			"One designated college student with valid ID",
+			"No children or grandchildren included",
+			"No transferable guest cards",
+		],
+		upgradeTo: "individual",
+	},
+};
+
+export const tierOrder: TierKey[] = [
+	"ocean-advocate",
+	"family",
+	"individual",
+	"senior",
+	"student",
+];
+
+/** Benefits every membership level gets. */
+export const memberBenefits = [
+	"Free admission all year",
+	"Exclusive member-only hours and events",
+	"Discounts on tours, dining, and merchandise",
+	"Shorelines, the member magazine, and member text updates",
+	"Aquarium Live: members-only virtual events",
+];
+
+// ── Exhibits (placeholder for the CMS taxonomy) ─────────────────────
+
+export interface Exhibit {
+	key: string;
+	name: string;
+	cam?: string;
+}
+
+export const exhibits: Exhibit[] = [
+	{ key: "kelp-forest", name: "Kelp Forest", cam: "Kelp Forest Cam" },
+	{ key: "open-sea", name: "Open Sea", cam: "Open Sea Cam" },
+	{ key: "sea-otters", name: "Sea Otters", cam: "Sea Otter Cam" },
+	{ key: "jellies", name: "Jellies", cam: "Jelly Cam" },
+	{ key: "into-the-deep", name: "Into the Deep" },
+	{ key: "rocky-shore", name: "Rocky Shore" },
+	{ key: "monterey-bay-habitats", name: "Monterey Bay Habitats" },
+	{ key: "splash-zone", name: "Splash Zone" },
+];
+
+// ── Events (from the Member & donor events listing) ─────────────────
+
+export type EventKind = "member" | "donor" | "streaming";
+
+export interface AquariumEvent {
+	id: string;
+	title: string;
+	kind: EventKind;
+	date: string;
+	description: string;
+	past: boolean;
+	note?: string;
+	allotment?: number;
+}
+
+export const events: AquariumEvent[] = [
+	{
+		id: "feb-night",
+		title: "February Member Night",
+		kind: "member",
+		date: "Fri, Feb 5, 2027",
+		description:
+			"Enjoy our exhibits during exclusive access hours for members ages 18 and up.",
+		past: false,
+		note: "Ages 18+",
+		allotment: 4,
+	},
+	{
+		id: "mar-night",
+		title: "March Member Night",
+		kind: "member",
+		date: "Fri, Mar 19, 2027",
+		description: "Enjoy an exclusive evening in our exhibits just for members.",
+		past: false,
+		allotment: 4,
+	},
+	{
+		id: "apr-morning",
+		title: "April Member Morning",
+		kind: "member",
+		date: "Fri, Apr 9, 2027",
+		description:
+			"Experience the Aquarium before it opens to the public at this exclusive morning event.",
+		past: false,
+		allotment: 4,
+	},
+	{
+		id: "packards-evening",
+		title: "Packards' Circle Evening",
+		kind: "donor",
+		date: "Thu, May 13, 2027",
+		description:
+			"A special evening of connection for our Packards' Circle and Leadership Council donors.",
+		past: false,
+		note: "Packards' Circle and Leadership Council",
+	},
+	{
+		id: "jun-donor-morning",
+		title: "June Donor Morning",
+		kind: "donor",
+		date: "Fri, Jun 11, 2027",
+		description:
+			"Donors get an exclusive opportunity to experience the Aquarium before it opens to the public.",
+		past: false,
+	},
+	{
+		id: "aquarium-live",
+		title: "Aquarium Live",
+		kind: "streaming",
+		date: "Monthly, online",
+		description:
+			"Exclusive members-only streaming program, presented live from the Aquarium throughout the year.",
+		past: false,
+	},
+	{
+		id: "holiday-2026",
+		title: "Holiday Member Evening",
+		kind: "member",
+		date: "Thu, Dec 3, 2026",
+		description:
+			"Experience the Aquarium with live music, dining, holiday shopping, and more to end the year.",
+		past: true,
+	},
+	{
+		id: "halloween-2026",
+		title: "Halloween Member Nights",
+		kind: "member",
+		date: "Oct 22 and 23, 2026",
+		description:
+			"Show off your costume and explore your favorite exhibits at one of our Halloween Member Nights.",
+		past: true,
+	},
+	{
+		id: "sep-morning-2026",
+		title: "September Member Morning",
+		kind: "member",
+		date: "Thu, Sep 3, 2026",
+		description:
+			"See what happens at the Aquarium before opening hours, and view our amazing exhibits before opening.",
+		past: true,
+	},
+	{
+		id: "aug-night-2026",
+		title: "August Member Night",
+		kind: "member",
+		date: "Wed, Aug 12, 2026",
+		description:
+			"Enjoy our exhibits during exclusive access hours for members ages 18 and up.",
+		past: true,
+	},
+];
+
+// ── Visits (ticket orders) ──────────────────────────────────────────
+
+export interface TicketLine {
+	label: string;
+	qty: number;
+	price: number;
+	redeemed?: string;
+}
+
+export interface Visit {
+	orderNumber: string;
+	date: string;
+	time: string;
+	purchasedOn: string;
+	past: boolean;
+	lines: TicketLine[];
+	addOns?: TicketLine[];
+	paidWith: string;
+}
+
+export function visitTotal(v: Visit): number {
+	return [...v.lines, ...(v.addOns ?? [])].reduce(
+		(sum, l) => sum + l.qty * l.price,
+		0,
+	);
+}
+
+// ── Codes (guest passes, comp tickets) ──────────────────────────────
+
+export type CodeStatus = "available" | "redeemed" | "expired";
+
+export interface RedemptionCode {
+	code: string;
+	label: string;
+	status: CodeStatus;
+	expires: string;
+	redeemedOn?: string;
+}
+
+// ── People, payments, donations ─────────────────────────────────────
+
+export interface HouseholdMember {
+	name: string;
+	role: "Primary cardholder" | "Secondary cardholder" | "Child" | "Named guest";
+	detail?: string;
+}
+
+export interface SavedCard {
+	brand: string;
+	last4: string;
+	expires: string;
+	isDefault?: boolean;
+	expired?: boolean;
+}
+
+export interface Donation {
+	date: string;
+	description: string;
+	amount: number;
+}
+
+export interface MembershipOrder {
+	date: string;
+	description: string;
+	amount: number;
+}
+
+export type MembershipStatus = "active" | "renewal-due" | "lapsed";
+
+export interface Membership {
+	tier: TierKey;
+	status: MembershipStatus;
+	memberNumber: string;
+	memberSince: string;
+	validUntil: string;
+	autoRenew: boolean;
+	role: "primary" | "secondary";
+	household: HouseholdMember[];
+	codes: RedemptionCode[];
+	history: MembershipOrder[];
+	eventTicketsUsed: number;
+}
+
+export type PersonaKey =
+	| "non-member"
+	| "individual-renewal"
+	| "family-primary"
+	| "family-secondary"
+	| "ocean-advocate"
+	| "lapsed"
+	| "donor";
+
+export interface Persona {
+	key: PersonaKey;
+	label: string;
+	firstName: string;
+	lastName: string;
+	email: string;
+	phone: string;
+	address: string[];
+	greeting: string;
+	membership?: Membership;
+	donorLevel?: string;
+	donorContact?: { name: string; email: string; phone: string };
+	donorCodes?: RedemptionCode[];
+	visits: Visit[];
+	reservations: { eventId: string; tickets: number }[];
+	attended: string[];
+	donations: Donation[];
+	recurringGift?: { amount: number; frequency: string; next: string };
+	cards: SavedCard[];
+	favouriteExhibit: string;
+}
+
+const lopezHousehold: HouseholdMember[] = [
+	{ name: "Maria Lopez", role: "Primary cardholder" },
+	{ name: "James Lopez", role: "Secondary cardholder" },
+	{ name: "Ava Lopez", role: "Child", detail: "Age 9" },
+	{ name: "Leo Lopez", role: "Child", detail: "Age 6" },
+];
+
+const lopezMembership: Membership = {
+	tier: "family",
+	status: "active",
+	memberNumber: "M-2041-8833",
+	memberSince: "2019",
+	validUntil: "Aug 31, 2027",
+	autoRenew: true,
+	role: "primary",
+	household: lopezHousehold,
+	codes: [],
+	history: [
+		{
+			date: "Aug 20, 2026",
+			description: "Family membership renewal",
+			amount: 295,
+		},
+		{
+			date: "Aug 18, 2025",
+			description: "Family membership renewal",
+			amount: 285,
+		},
+	],
+	eventTicketsUsed: 2,
+};
+
+const lopezVisits: Visit[] = [
+	{
+		orderNumber: "4DF-2ED-911",
+		date: "Mon, Dec 28, 2026",
+		time: "10 a.m. - 5 p.m.",
+		purchasedOn: "Dec 1, 2026",
+		past: false,
+		lines: [
+			{ label: "Member admission (adult)", qty: 2, price: 0 },
+			{ label: "Member admission (youth)", qty: 2, price: 0 },
+		],
+		addOns: [{ label: "Underwater Explorers (11 a.m.)", qty: 1, price: 50 }],
+		paidWith: "Visa ending 4242",
+	},
+	{
+		orderNumber: "4DF-2ED-456",
+		date: "Thu, Aug 13, 2026",
+		time: "10 a.m. - 5 p.m.",
+		purchasedOn: "Aug 2, 2026",
+		past: true,
+		lines: [
+			{
+				label: "Member admission (adult)",
+				qty: 2,
+				price: 0,
+				redeemed: "Aug 13",
+			},
+			{
+				label: "Member admission (youth)",
+				qty: 2,
+				price: 0,
+				redeemed: "Aug 13",
+			},
+		],
+		paidWith: "No payment",
+	},
+	{
+		orderNumber: "4DF-1KA-208",
+		date: "Sat, Apr 4, 2026",
+		time: "10 a.m. - 5 p.m.",
+		purchasedOn: "Mar 30, 2026",
+		past: true,
+		lines: [
+			{
+				label: "Member admission (adult)",
+				qty: 2,
+				price: 0,
+				redeemed: "Apr 4",
+			},
+			{
+				label: "Member admission (youth)",
+				qty: 2,
+				price: 0,
+				redeemed: "Apr 4",
+			},
+		],
+		paidWith: "No payment",
+	},
+];
+
+const lopezCards: SavedCard[] = [
+	{ brand: "Visa", last4: "4242", expires: "08/28", isDefault: true },
+	{ brand: "Mastercard", last4: "5100", expires: "10/26", expired: true },
+];
+
+export const personas: Persona[] = [
+	{
+		key: "non-member",
+		label: "Non-member ticket buyer",
+		firstName: "Sam",
+		lastName: "Rivera",
+		email: "sam.rivera@example.com",
+		phone: "(831) 555-0142",
+		address: ["212 Lighthouse Ave", "Pacific Grove, CA 93950"],
+		greeting: "Good to see you, Sam. Your next visit is coming up.",
+		visits: [
+			{
+				orderNumber: "7KQ-3PL-120",
+				date: "Mon, Dec 28, 2026",
+				time: "10 a.m. - 5 p.m.",
+				purchasedOn: "Dec 10, 2026",
+				past: false,
+				lines: [
+					{ label: "Adult", qty: 2, price: 64.95 },
+					{ label: "Youth", qty: 2, price: 44.95 },
+				],
+				paidWith: "Visa ending 1881",
+			},
+			{
+				orderNumber: "7KQ-2RT-044",
+				date: "Thu, Aug 13, 2026",
+				time: "10 a.m. - 5 p.m.",
+				purchasedOn: "Aug 1, 2026",
+				past: true,
+				lines: [
+					{ label: "Adult", qty: 2, price: 64.95, redeemed: "Aug 13" },
+					{ label: "Youth", qty: 2, price: 44.95, redeemed: "Aug 13" },
+				],
+				addOns: [{ label: "Underwater Explorers (3 p.m.)", qty: 1, price: 50 }],
+				paidWith: "Visa ending 1881",
+			},
+			{
+				orderNumber: "7KQ-1MM-517",
+				date: "Sun, Apr 12, 2026",
+				time: "10 a.m. - 5 p.m.",
+				purchasedOn: "Apr 3, 2026",
+				past: true,
+				lines: [{ label: "Adult", qty: 2, price: 64.95, redeemed: "Apr 12" }],
+				paidWith: "Visa ending 1881",
+			},
+		],
+		reservations: [],
+		attended: [],
+		donations: [
+			{ date: "Aug 1, 2026", description: "Gift at checkout", amount: 10 },
+		],
+		cards: [
+			{ brand: "Visa", last4: "1881", expires: "03/29", isDefault: true },
+		],
+		favouriteExhibit: "sea-otters",
+	},
+	{
+		key: "individual-renewal",
+		label: "Individual member, renewal due",
+		firstName: "Alex",
+		lastName: "Chen",
+		email: "alex.chen@example.com",
+		phone: "(408) 555-0199",
+		address: ["48 Alvarado St", "Monterey, CA 93940"],
+		greeting:
+			"Thanks for being a member, Alex. Your support helps protect the ocean.",
+		membership: {
+			tier: "individual",
+			status: "renewal-due",
+			memberNumber: "M-3310-0417",
+			memberSince: "2024",
+			validUntil: "Jan 9, 2027",
+			autoRenew: false,
+			role: "primary",
+			household: [{ name: "Alex Chen", role: "Primary cardholder" }],
+			codes: [],
+			history: [
+				{
+					date: "Jan 9, 2026",
+					description: "Individual membership renewal",
+					amount: 125,
+				},
+			],
+			eventTicketsUsed: 1,
+		},
+		visits: [
+			{
+				orderNumber: "9AB-4CC-301",
+				date: "Sat, Nov 7, 2026",
+				time: "10 a.m. - 5 p.m.",
+				purchasedOn: "Nov 6, 2026",
+				past: true,
+				lines: [
+					{
+						label: "Member admission (adult)",
+						qty: 1,
+						price: 0,
+						redeemed: "Nov 7",
+					},
+				],
+				paidWith: "No payment",
+			},
+		],
+		reservations: [],
+		attended: ["halloween-2026"],
+		donations: [],
+		cards: [
+			{ brand: "Amex", last4: "3005", expires: "11/27", isDefault: true },
+		],
+		favouriteExhibit: "jellies",
+	},
+	{
+		key: "family-primary",
+		label: "Family member, primary cardholder",
+		firstName: "Maria",
+		lastName: "Lopez",
+		email: "maria.lopez@example.com",
+		phone: "(831) 555-0175",
+		address: ["1450 Ocean View Blvd", "Pacific Grove, CA 93950"],
+		greeting: "Thanks for sharing the ocean with your family, Maria.",
+		membership: lopezMembership,
+		visits: lopezVisits,
+		reservations: [{ eventId: "feb-night", tickets: 2 }],
+		attended: ["halloween-2026", "holiday-2026"],
+		donations: [
+			{ date: "Dec 1, 2026", description: "Year-end gift", amount: 50 },
+			{ date: "Aug 20, 2026", description: "Gift with renewal", amount: 25 },
+		],
+		cards: lopezCards,
+		favouriteExhibit: "kelp-forest",
+	},
+	{
+		key: "family-secondary",
+		label: "Family member, secondary cardholder",
+		firstName: "James",
+		lastName: "Lopez",
+		email: "james.lopez@example.com",
+		phone: "(831) 555-0188",
+		address: ["1450 Ocean View Blvd", "Pacific Grove, CA 93950"],
+		greeting: "Thanks for sharing the ocean with your family, James.",
+		membership: { ...lopezMembership, role: "secondary" },
+		visits: lopezVisits,
+		reservations: [{ eventId: "feb-night", tickets: 2 }],
+		attended: ["halloween-2026", "holiday-2026"],
+		donations: [],
+		cards: [],
+		favouriteExhibit: "open-sea",
+	},
+	{
+		key: "ocean-advocate",
+		label: "Ocean Advocate member",
+		firstName: "Priya",
+		lastName: "Shah",
+		email: "priya.shah@example.com",
+		phone: "(650) 555-0123",
+		address: ["9 Scenic Rd", "Carmel-by-the-Sea, CA 93923"],
+		greeting:
+			"Thank you for championing the ocean, Priya. Ocean Advocates make our conservation work possible.",
+		membership: {
+			tier: "ocean-advocate",
+			status: "active",
+			memberNumber: "M-1187-2290",
+			memberSince: "2016",
+			validUntil: "Apr 30, 2027",
+			autoRenew: true,
+			role: "primary",
+			household: [
+				{ name: "Priya Shah", role: "Primary cardholder" },
+				{ name: "Dev Shah", role: "Secondary cardholder" },
+				{ name: "Anika Shah", role: "Child", detail: "Age 15" },
+			],
+			codes: [
+				{
+					code: "A-GN5WCFGV25",
+					label: "Transferable guest card: 1 general admission",
+					status: "available",
+					expires: "Apr 30, 2027",
+				},
+				{
+					code: "A-BTS8820KQ",
+					label: "Behind-the-scenes tour pass",
+					status: "available",
+					expires: "Apr 30, 2027",
+				},
+				{
+					code: "A-BTS8821KQ",
+					label: "Behind-the-scenes tour pass",
+					status: "available",
+					expires: "Apr 30, 2027",
+				},
+				{
+					code: "A-K7P2QX81",
+					label: "Transferable guest card: 1 general admission",
+					status: "redeemed",
+					expires: "Apr 30, 2027",
+					redeemedOn: "Aug 14, 2026",
+				},
+				{
+					code: "A-QZ09LM44",
+					label: "Special exhibit preview pass",
+					status: "expired",
+					expires: "Jun 1, 2026",
+				},
+			],
+			history: [
+				{
+					date: "Apr 22, 2026",
+					description: "Ocean Advocate renewal",
+					amount: 500,
+				},
+				{
+					date: "Apr 19, 2025",
+					description: "Upgrade from Family to Ocean Advocate",
+					amount: 205,
+				},
+			],
+			eventTicketsUsed: 0,
+		},
+		visits: [
+			{
+				orderNumber: "2HH-8UV-640",
+				date: "Sat, Jan 16, 2027",
+				time: "10 a.m. - 5 p.m.",
+				purchasedOn: "Dec 12, 2026",
+				past: false,
+				lines: [
+					{ label: "Member admission (adult)", qty: 2, price: 0 },
+					{ label: "Guest card admission", qty: 1, price: 0 },
+				],
+				paidWith: "No payment",
+			},
+		],
+		reservations: [],
+		attended: ["holiday-2026"],
+		donations: [
+			{
+				date: "Apr 22, 2026",
+				description: "Ocean Advocate membership (tax-deductible portion)",
+				amount: 390,
+			},
+			{ date: "Dec 15, 2025", description: "Year-end gift", amount: 250 },
+		],
+		cards: [
+			{ brand: "Visa", last4: "7719", expires: "02/28", isDefault: true },
+		],
+		favouriteExhibit: "into-the-deep",
+	},
+	{
+		key: "lapsed",
+		label: "Lapsed member",
+		firstName: "Tom",
+		lastName: "Becker",
+		email: "tom.becker@example.com",
+		phone: "(831) 555-0107",
+		address: ["77 Cannery Row", "Monterey, CA 93940"],
+		greeting: "We miss you, Tom. Renew to pick up where you left off.",
+		membership: {
+			tier: "individual",
+			status: "lapsed",
+			memberNumber: "M-2876-5521",
+			memberSince: "2021",
+			validUntil: "Oct 31, 2026",
+			autoRenew: false,
+			role: "primary",
+			household: [{ name: "Tom Becker", role: "Primary cardholder" }],
+			codes: [],
+			history: [
+				{
+					date: "Oct 31, 2025",
+					description: "Individual membership renewal",
+					amount: 125,
+				},
+			],
+			eventTicketsUsed: 0,
+		},
+		visits: [],
+		reservations: [],
+		attended: ["aug-night-2026"],
+		donations: [],
+		cards: [{ brand: "Visa", last4: "6620", expires: "09/26", expired: true }],
+		favouriteExhibit: "rocky-shore",
+	},
+	{
+		key: "donor",
+		label: "Donor, non-member",
+		firstName: "Eleanor",
+		lastName: "Park",
+		email: "eleanor.park@example.com",
+		phone: "(415) 555-0160",
+		address: ["300 Pacific Ave", "San Francisco, CA 94111"],
+		greeting: "Thank you, Eleanor. Your generosity powers our mission.",
+		donorLevel: "Leadership Council",
+		donorContact: {
+			name: "Jordan Ellis, Donor Relations",
+			email: "jellis@mbayaq.org",
+			phone: "(831) 555-0100",
+		},
+		donorCodes: [
+			{
+				code: "D-CMP44821",
+				label: "Complimentary one-day admission",
+				status: "available",
+				expires: "Jun 30, 2027",
+			},
+			{
+				code: "D-CMP44822",
+				label: "Complimentary one-day admission",
+				status: "available",
+				expires: "Jun 30, 2027",
+			},
+			{
+				code: "D-CMP44820",
+				label: "Complimentary one-day admission",
+				status: "redeemed",
+				expires: "Jun 30, 2027",
+				redeemedOn: "Sep 19, 2026",
+			},
+		],
+		visits: [],
+		reservations: [{ eventId: "packards-evening", tickets: 2 }],
+		attended: ["sep-morning-2026"],
+		donations: [
+			{ date: "Dec 1, 2026", description: "Monthly gift", amount: 100 },
+			{ date: "Nov 1, 2026", description: "Monthly gift", amount: 100 },
+			{
+				date: "Jun 2, 2026",
+				description: "Leadership Council annual gift",
+				amount: 5000,
+			},
+			{ date: "Dec 18, 2025", description: "Year-end gift", amount: 1000 },
+		],
+		recurringGift: { amount: 100, frequency: "Monthly", next: "Jan 1, 2027" },
+		cards: [
+			{ brand: "Visa", last4: "0057", expires: "05/29", isDefault: true },
+		],
+		favouriteExhibit: "monterey-bay-habitats",
+	},
+];
+
+export const defaultPersona: PersonaKey = "family-primary";
+
+export function getPersona(key: string | null): Persona {
+	return (
+		personas.find((p) => p.key === key) ??
+		(personas.find((p) => p.key === defaultPersona) as Persona)
+	);
+}
+
+export function money(n: number): string {
+	return `$${n.toLocaleString("en-US", {
+		minimumFractionDigits: n % 1 === 0 ? 0 : 2,
+		maximumFractionDigits: 2,
+	})}`;
+}
+
+/** What a non-member has spent on admission in the last 12 months. */
+export function admissionSpend(p: Persona): number {
+	return p.visits.reduce(
+		(sum, v) => sum + v.lines.reduce((s, l) => s + l.qty * l.price, 0),
+		0,
+	);
+}
+
+export function isMember(p: Persona): boolean {
+	return !!p.membership && p.membership.status !== "lapsed";
+}
+
+export type EventAccess = "reserved" | "eligible" | "upgrade" | "join";
+
+/** What a persona can do with an event, based on membership or donor level. */
+export function eventAccess(p: Persona, e: AquariumEvent): EventAccess {
+	if (p.reservations.some((r) => r.eventId === e.id)) return "reserved";
+	const member = isMember(p);
+	if (e.kind === "donor") {
+		if (p.donorLevel) return "eligible";
+		if (
+			p.membership?.tier === "ocean-advocate" &&
+			member &&
+			e.id !== "packards-evening"
+		)
+			return "eligible";
+		return "upgrade";
+	}
+	if (member || p.donorLevel) return "eligible";
+	return "join";
+}

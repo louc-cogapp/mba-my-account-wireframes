@@ -1,0 +1,35 @@
+{
+	"name": "wireframe-starter",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev",
+		"build": "next build",
+		"start": "next start",
+		"lint": "biome check src/",
+		"lint:fix": "biome check src/ --fix",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"next": "^16.5.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.5.15",
+		"@tailwindcss/postcss": "^4.3.3",
+		"@types/node": "^25.9.9",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"lefthook": "^2.2.2",
+		"tailwindcss": "^4.3.3",
+		"typescript": "^6.0.3"
+	},
+	"overrides": {
+		"postcss": "^8.5.10"
+	},
+	"allowScripts": {
+		"lefthook@2.2.2": true,
+		"sharp": false
+	}
+}

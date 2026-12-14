@@ -1,0 +1,147 @@
+/**
+ * Central wireframe data layer.
+ *
+ * All wireframe metadata lives here: the page registry, review statuses,
+ * and navigation structure. The index, top bar, footer, and scope system
+ * all derive from this file.
+ *
+ * To add a new wireframe:
+ * 1. Add an entry to `pages` below
+ * 2. Add scope entries to `scope.ts`
+ * 3. Create `app/(wireframes)/<id>/page.tsx`
+ */
+
+// ── Review status ────────────────────────────────────────────────────
+
+export type ReviewStatus = "wip" | "review" | "with-client" | "approved";
+
+export const STATUS_LABELS: Record<ReviewStatus, string> = {
+	wip: "WIP",
+	review: "Review",
+	"with-client": "With client",
+	approved: "Approved",
+};
+
+export const STATUS_STYLES: Record<ReviewStatus, string> = {
+	wip: "border-gray-300 text-gray-400",
+	review: "border-amber-400 text-amber-600",
+	"with-client": "border-blue-400 text-blue-600",
+	approved: "border-green-400 text-green-600",
+};
+
+// ── Page registry ────────────────────────────────────────────────────
+
+export interface WireframePage {
+	id: string;
+	title: string;
+	description: string;
+	status: ReviewStatus;
+}
+
+export const pages: WireframePage[] = [
+	{
+		id: "account-home",
+		title: "My Account: Home",
+		description:
+			"Logged-in landing page: greeting by membership type, next visit, card shortcut, quick actions and nudges",
+		status: "wip",
+	},
+	{
+		id: "account-membership",
+		title: "My Account: Membership",
+		description:
+			"Membership cards, status, household, guest passes, auto-renew and history. Sells membership to non-members",
+		status: "wip",
+	},
+	{
+		id: "account-visits",
+		title: "My Account: Visits",
+		description:
+			"Upcoming visits with tickets and QR codes, then past visits (last 12 months)",
+		status: "wip",
+	},
+	{
+		id: "account-events",
+		title: "My Account: Events",
+		description:
+			"Member and donor events: reservations, upcoming events by eligibility, RSVPs, past events",
+		status: "wip",
+	},
+	{
+		id: "account-profile",
+		title: "My Account: Profile",
+		description:
+			"Personal details, password, billing and saved cards, contact preferences, favourite exhibit, donation history",
+		status: "wip",
+	},
+	{
+		id: "open-questions",
+		title: "Assumptions and open questions",
+		description:
+			"Decisions taken for these wireframes, and inconsistencies between the requirements sources",
+		status: "wip",
+	},
+	{
+		id: "feature-status",
+		title: "Feature Status",
+		description:
+			"Cross-page MVP / post-MVP feature inventory derived from scope annotations",
+		status: "wip",
+	},
+	{
+		id: "sitemap",
+		title: "Site Map",
+		description:
+			"Information architecture, page hierarchy and navigation structure",
+		status: "wip",
+	},
+	{
+		// Utility page: reachable via footer (auto-derived from `pages`),
+		// intentionally omitted from the top-bar `navigation` tree below.
+		id: "accessibility-statement",
+		title: "Accessibility Statement",
+		description:
+			"Conformance level, features in place, known gaps, and feedback contact",
+		status: "wip",
+	},
+];
+
+// ── Navigation tree ──────────────────────────────────────────────────
+
+export interface NavNode {
+	label: string;
+	href: string;
+	children?: NavNode[];
+}
+
+export const navigation: NavNode[] = [
+	{ label: "Home", href: "/" },
+	{
+		label: "My Account",
+		href: "",
+		children: [
+			{ label: "Home", href: "/account-home" },
+			{ label: "Membership", href: "/account-membership" },
+			{ label: "Visits", href: "/account-visits" },
+			{ label: "Events", href: "/account-events" },
+			{ label: "Profile", href: "/account-profile" },
+		],
+	},
+	{ label: "Open questions", href: "/open-questions" },
+	{ label: "Feature Status", href: "/feature-status" },
+	{ label: "Site Map", href: "/sitemap" },
+];
+
+// ── Footer link groups ───────────────────────────────────────────────
+
+export interface FooterGroup {
+	heading: string;
+	links: { label: string; href: string }[];
+}
+
+export const footerGroups: FooterGroup[] = [
+	{
+		heading: "Pages",
+		links: pages.map((p) => ({ label: p.title, href: `/${p.id}` })),
+	},
+];
