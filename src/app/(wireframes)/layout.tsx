@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import PersonaSwitcher from "@/components/account/PersonaSwitcher";
+import StepSwitcher from "@/components/account/StepSwitcher";
 import GlobalNav from "@/components/wireframe/GlobalNav";
 import ScopeToggle from "@/components/wireframe/ScopeToggle";
 import { MvpBadge, StatusBadge } from "@/components/wireframe/StatusBadge";
@@ -64,6 +65,11 @@ export default function WireframeLayout({
 			) : (
 				<GlobalNav />
 			)}
+
+			{/* Step picker for multi-step flows; renders nothing elsewhere. */}
+			<Suspense>
+				<StepSwitcher />
+			</Suspense>
 
 			<main className="flex-1">{children}</main>
 

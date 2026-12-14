@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import {
 	Alert,
 	AuthHeading,
@@ -11,7 +11,6 @@ import {
 	PasswordField,
 	RecaptchaNote,
 	SocialButtons,
-	StepControl,
 } from "@/components/account/auth";
 import { mainSite } from "@/components/account/links";
 import {
@@ -28,6 +27,7 @@ import {
 } from "@/components/wireframe";
 import { t } from "@/lib/strings";
 import { ScopePage } from "@/providers/ScopeProvider";
+import { usePageSteps } from "@/providers/StepProvider";
 
 const ENTRY_POINTS = [
 	{ key: "standard", label: "From the header" },
@@ -46,7 +46,7 @@ function Flow({ checkout }: { checkout: boolean }) {
 			? [{ key: "back-to-checkout" as const, label: t("signIn.step.back") }]
 			: []),
 	];
-	const [step, setStep] = useState<Step>("form");
+	const [step, setStep] = usePageSteps(steps);
 
 	function signIn() {
 		if (checkout) setStep("back-to-checkout");
@@ -55,8 +55,6 @@ function Flow({ checkout }: { checkout: boolean }) {
 
 	return (
 		<LoggedOutShell checkout={checkout}>
-			<StepControl steps={steps} current={step} onChange={setStep} />
-
 			{step === "back-to-checkout" ? (
 				<WireframeSection label="Return to checkout">
 					<AuthHeading
@@ -152,7 +150,7 @@ function SignInContent() {
 	const entry = usePageVariations(ENTRY_POINTS);
 	return (
 		<ScopePage id="sign-in">
-			<Flow key={entry} checkout={entry === "checkout"} />
+			<Flow checkout={entry === "checkout"} />
 		</ScopePage>
 	);
 }

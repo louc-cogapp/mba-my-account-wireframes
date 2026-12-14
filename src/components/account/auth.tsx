@@ -66,41 +66,6 @@ function CheckoutBar() {
 	);
 }
 
-/**
- * Wireframe-only control to jump between steps and states of a flow.
- * Styled like the persona switcher so it reads as a review tool.
- */
-export function StepControl<K extends string>({
-	steps,
-	current,
-	onChange,
-}: {
-	steps: readonly { key: K; label: string }[];
-	current: K;
-	onChange: (key: K) => void;
-}) {
-	return (
-		<div className="mb-8 border border-gray-300 bg-gray-100 p-3">
-			<p className="mb-2 font-mono text-label uppercase tracking-[0.08em] text-gray-500">
-				{t("auth.stepControl")}
-			</p>
-			<div className="flex flex-wrap gap-1.5">
-				{steps.map((s, i) => (
-					<button
-						key={s.key}
-						type="button"
-						aria-pressed={s.key === current}
-						onClick={() => onChange(s.key)}
-						className={`border px-2 py-1 font-mono text-label ${s.key === current ? "border-gray-800 bg-gray-800 text-white" : "border-gray-400 bg-white hover:bg-gray-50"}`}
-					>
-						{i + 1}. {s.label}
-					</button>
-				))}
-			</div>
-		</div>
-	);
-}
-
 export function AuthHeading({
 	title,
 	intro,

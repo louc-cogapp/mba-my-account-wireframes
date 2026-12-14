@@ -1,23 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense } from "react";
 import {
 	Alert,
 	AuthHeading,
 	LoggedOutShell,
 	PasswordField,
 	RecaptchaNote,
-	StepControl,
 } from "@/components/account/auth";
 import { Button, ButtonLink, Field, ReviewNote } from "@/components/account/ui";
 import { WireframeSection } from "@/components/wireframe";
 import { t } from "@/lib/strings";
 import { ScopePage } from "@/providers/ScopeProvider";
+import { usePageSteps } from "@/providers/StepProvider";
 
 type Step = "request" | "sent" | "new-password" | "expired" | "done";
 
-export default function PasswordResetPage() {
+function PasswordResetContent() {
 	const steps: { key: Step; label: string }[] = [
 		{ key: "request", label: t("reset.step.request") },
 		{ key: "sent", label: t("reset.step.sent") },
@@ -25,13 +25,11 @@ export default function PasswordResetPage() {
 		{ key: "expired", label: t("reset.step.expired") },
 		{ key: "done", label: t("reset.step.done") },
 	];
-	const [step, setStep] = useState<Step>("request");
+	const [step, setStep] = usePageSteps(steps);
 
 	return (
 		<ScopePage id="password-reset">
 			<LoggedOutShell>
-				<StepControl steps={steps} current={step} onChange={setStep} />
-
 				{step === "request" && (
 					<WireframeSection label="Request reset">
 						<AuthHeading title={t("reset.title")} intro={t("reset.intro")} />
@@ -127,5 +125,13 @@ export default function PasswordResetPage() {
 				)}
 			</LoggedOutShell>
 		</ScopePage>
+	);
+}
+
+export default function PasswordResetPage() {
+	return (
+		<Suspense>
+			<PasswordResetContent />
+		</Suspense>
 	);
 }

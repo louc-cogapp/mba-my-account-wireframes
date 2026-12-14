@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AccountProvider } from "@/providers/AccountProvider";
 import { ScopeProvider } from "@/providers/ScopeProvider";
+import { StepProvider } from "@/providers/StepProvider";
 import { VariationProvider } from "@/providers/VariationProvider";
 import "./globals.css";
 
@@ -22,7 +23,9 @@ export default function RootLayout({
 			<body className="flex min-h-full flex-col font-mono">
 				<ScopeProvider>
 					<VariationProvider>
-						<AccountProvider>{children}</AccountProvider>
+						<AccountProvider>
+							<StepProvider>{children}</StepProvider>
+						</AccountProvider>
 					</VariationProvider>
 				</ScopeProvider>
 			</body>

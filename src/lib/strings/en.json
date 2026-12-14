@@ -420,7 +420,6 @@
 	"auth.checkout.steps": "Checkout: Tickets > Your details > Payment",
 	"auth.checkout.cart": "Your cart is saved: 2 tickets, $129.90",
 	"auth.checkout.cartLong": "Mon, Dec 28, 2026 · 2 x Adult · $129.90",
-	"auth.stepControl": "Wireframe control: jump to step or state",
 	"auth.or": "or",
 	"auth.social.signUp": "Sign up with",
 	"auth.social.signIn": "Continue with",
@@ -573,5 +572,7 @@
 	"email.reset.subject": "Reset your Aquarium password",
 	"email.reset.body1": "We got a request to reset the password for your account.",
 	"email.reset.body2": "This link works for 1 hour. If you didn't ask for this, you can ignore this email.",
-	"email.reset.primary": "Reset my password"
+	"email.reset.primary": "Reset my password",
+	"auth.stepLabel": "Step",
+	"auth.stepHint": "Wireframe control: jump to any screen or state"
 }

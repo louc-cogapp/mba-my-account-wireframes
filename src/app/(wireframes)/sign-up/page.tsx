@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import {
 	Alert,
 	AuthHeading,
@@ -12,7 +12,6 @@ import {
 	PasswordField,
 	RecaptchaNote,
 	SocialButtons,
-	StepControl,
 } from "@/components/account/auth";
 import { mainSite } from "@/components/account/links";
 import {
@@ -30,6 +29,7 @@ import {
 } from "@/components/wireframe";
 import { t } from "@/lib/strings";
 import { ScopePage } from "@/providers/ScopeProvider";
+import { usePageSteps } from "@/providers/StepProvider";
 
 const ENTRY_POINTS = [
 	{ key: "header", label: "From the header" },
@@ -460,17 +460,10 @@ function Done({ entry }: { entry: Entry }) {
 // ── Page ────────────────────────────────────────────────────────────
 
 function Flow({ entry }: { entry: Entry }) {
-	const steps = stepsFor(entry);
-	const [step, setStep] = useState<Step>(steps[0].key);
-
-	function go(s: Step) {
-		setStep(s);
-		window.scrollTo({ top: 0 });
-	}
+	const [step, go] = usePageSteps(stepsFor(entry));
 
 	return (
 		<LoggedOutShell checkout={entry === "checkout"}>
-			<StepControl steps={steps} current={step} onChange={go} />
 			{step === "choose" && <Choose go={go} />}
 			{(step === "form" || step === "form-errors" || step === "challenge") && (
 				<SignUpForm
@@ -499,7 +492,7 @@ function SignUpContent() {
 	const entry = usePageVariations(ENTRY_POINTS) as Entry;
 	return (
 		<ScopePage id="sign-up">
-			<Flow key={entry} entry={entry} />
+			<Flow entry={entry} />
 		</ScopePage>
 	);
 }
