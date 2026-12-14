@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AccountProvider } from "@/providers/AccountProvider";
+import { NotesProvider } from "@/providers/NotesProvider";
 import { ScopeProvider } from "@/providers/ScopeProvider";
 import { StepProvider } from "@/providers/StepProvider";
 import { VariationProvider } from "@/providers/VariationProvider";
@@ -24,7 +25,9 @@ export default function RootLayout({
 				<ScopeProvider>
 					<VariationProvider>
 						<AccountProvider>
-							<StepProvider>{children}</StepProvider>
+							<StepProvider>
+								<NotesProvider>{children}</NotesProvider>
+							</StepProvider>
 						</AccountProvider>
 					</VariationProvider>
 				</ScopeProvider>

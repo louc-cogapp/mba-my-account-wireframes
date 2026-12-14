@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
+import NotesToggle from "@/components/account/NotesToggle";
 import PersonaSwitcher from "@/components/account/PersonaSwitcher";
 import StepSwitcher from "@/components/account/StepSwitcher";
 import GlobalNav from "@/components/wireframe/GlobalNav";
@@ -42,6 +43,7 @@ export default function WireframeLayout({
 					<VariationSlot />
 				</Suspense>
 				<div className="flex items-center gap-2">
+					<NotesToggle />
 					<ScopeToggle />
 					{page ? (
 						<>

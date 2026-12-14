@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import type { CodeStatus } from "@/lib/account";
 import { t } from "@/lib/strings";
+import { useNotes } from "@/providers/NotesProvider";
 
 // ── Buttons ──────────────────────────────────────────────────────────
 
@@ -170,8 +171,10 @@ export function CodeStatusTag({ status }: { status: CodeStatus }) {
 	);
 }
 
-/** Visible note that explains a wireframe assumption to reviewers. */
+/** Note that explains a wireframe assumption. Shown with the Notes toggle. */
 export function ReviewNote({ children }: { children: ReactNode }) {
+	const { showNotes } = useNotes();
+	if (!showNotes) return null;
 	return (
 		<p className="mt-3 border-l-2 border-amber-400 bg-amber-50 px-3 py-2 font-mono text-label leading-[1.5] text-amber-800">
 			<span className="font-semibold uppercase tracking-[0.08em]">

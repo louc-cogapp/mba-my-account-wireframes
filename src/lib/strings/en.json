@@ -574,5 +574,6 @@
 	"email.reset.body2": "This link works for 1 hour. If you didn't ask for this, you can ignore this email.",
 	"email.reset.primary": "Reset my password",
 	"auth.stepLabel": "Step",
-	"auth.stepHint": "Wireframe control: jump to any screen or state"
+	"auth.stepHint": "Wireframe control: jump to any screen or state",
+	"notes.toggle": "Notes"
 }
