@@ -50,14 +50,14 @@ export const pages: WireframePage[] = [
 		id: "account-membership",
 		title: "My Account: Membership",
 		description:
-			"Membership cards, status, household, guest passes, auto-renew and history. Sells membership to non-members",
+			"Membership cards, status, household, guest passes and auto-renew. Sells membership to non-members",
 		status: "wip",
 	},
 	{
-		id: "account-visits",
-		title: "My Account: Visits",
+		id: "account-orders",
+		title: "My Account: Orders",
 		description:
-			"Upcoming visits with tickets and QR codes, then past visits (last 12 months)",
+			"Upcoming visits with tickets, then every purchase in one history: tickets, membership and gifts",
 		status: "wip",
 	},
 	{
@@ -71,7 +71,7 @@ export const pages: WireframePage[] = [
 		id: "account-profile",
 		title: "My Account: Profile",
 		description:
-			"Personal details, password, billing and saved cards, contact preferences, favourite exhibit, donation history",
+			"Personal details, password, billing and saved cards, contact preferences, favourite exhibit",
 		status: "wip",
 	},
 	{
@@ -122,7 +122,7 @@ export const navigation: NavNode[] = [
 		children: [
 			{ label: "Home", href: "/account-home" },
 			{ label: "Membership", href: "/account-membership" },
-			{ label: "Visits", href: "/account-visits" },
+			{ label: "Orders", href: "/account-orders" },
 			{ label: "Events", href: "/account-events" },
 			{ label: "Profile", href: "/account-profile" },
 		],

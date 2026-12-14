@@ -3,14 +3,7 @@
 import Link from "next/link";
 import { Suspense, useEffect, useId, useState } from "react";
 import AccountShell, { mainSite } from "@/components/account/AccountShell";
-import { CardModal } from "@/components/account/MembershipBits";
-import {
-	Box,
-	Button,
-	ButtonLink,
-	SectionHeading,
-	Tag,
-} from "@/components/account/ui";
+import { Box, ButtonLink, SectionHeading, Tag } from "@/components/account/ui";
 import {
 	ImagePlaceholder,
 	ScopeMark,
@@ -190,33 +183,6 @@ function Greeting({ persona }: { persona: Persona }) {
 	);
 }
 
-function CardShortcut({ persona }: { persona: Persona }) {
-	const [open, setOpen] = useState(false);
-	if (!persona.membership || !isMember(persona)) return null;
-	return (
-		<WireframeSection label="Card shortcut">
-			<Box className="flex h-full flex-col gap-3">
-				<p className="font-mono text-label uppercase tracking-[0.08em] text-gray-500">
-					{t("account.home.cardKicker")}
-				</p>
-				<p className="font-mono text-card font-medium">
-					{t("account.home.cardTitle")}
-				</p>
-				<p className="font-mono text-meta text-gray-600">
-					{t("account.home.cardBody")}
-				</p>
-				<div className="mt-auto flex flex-col gap-2 sm:flex-row">
-					<Button onClick={() => setOpen(true)}>
-						{t("account.home.showCard")}
-					</Button>
-					<Button variant="secondary">{t("account.pass.apple")}</Button>
-				</div>
-			</Box>
-			<CardModal persona={persona} open={open} onClose={() => setOpen(false)} />
-		</WireframeSection>
-	);
-}
-
 function NextVisit({ persona }: { persona: Persona }) {
 	const href = useAccountHref();
 	const next = persona.visits.find((v) => !v.past);
@@ -239,7 +205,7 @@ function NextVisit({ persona }: { persona: Persona }) {
 						{money(visitTotal(next))}
 					</p>
 					<ButtonLink
-						href={href(`/account-visits#${next.orderNumber}`)}
+						href={href(`/account-orders#${next.orderNumber}`)}
 						className="mt-auto"
 					>
 						{t("account.home.viewTickets")}
@@ -455,10 +421,7 @@ function HomeContent() {
 			<AccountShell active="home">
 				<LapsedBanner persona={persona} />
 				<Greeting persona={persona} />
-				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-					<CardShortcut persona={persona} />
-					<NextVisit persona={persona} />
-				</div>
+				<NextVisit persona={persona} />
 				<QuickActions persona={persona} />
 				<Nudge persona={persona} />
 				<EventsTeaser persona={persona} />

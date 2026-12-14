@@ -15,7 +15,7 @@ const decisions: Item[] = [
 	{
 		title: "My Account is a microsite inside the website",
 		detail:
-			"Its own header, section nav and footer, with a constant link back to the main site. Two nav options to compare: bottom tabs on mobile with a side nav on desktop, or a scrolling tab strip at every size.",
+			"A sticky logo bar with the Aquarium website link and Log out. Under it on mobile, one primary button that scrolls away: Show my card for members, My tickets for guests with a booked visit, Buy tickets otherwise, Renew for lapsed members. Two section nav options to compare: bottom tabs on mobile with a side nav on desktop, or a scrolling tab strip at every size.",
 	},
 	{
 		title: "Anyone can log in",
@@ -24,9 +24,9 @@ const decisions: Item[] = [
 		refs: "R-24, Order history story",
 	},
 	{
-		title: "Visits holds visits only",
+		title: "Orders holds every purchase",
 		detail:
-			"Ticket orders for visits live in Visits. Membership purchases sit in Membership history. Donation history sits in Profile for now.",
+			"One Orders section: upcoming visits with tickets first, then a single purchase history of tickets, membership payments and gifts, filtered by type. There is no separate Visits section.",
 	},
 	{
 		title: "Members can't change their own email",

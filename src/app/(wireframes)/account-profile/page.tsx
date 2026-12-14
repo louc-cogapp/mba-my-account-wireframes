@@ -431,84 +431,6 @@ function Favourite() {
 	);
 }
 
-function Donations({ persona }: { persona: Persona }) {
-	const total = persona.donations.reduce((s, d) => s + d.amount, 0);
-	return (
-		<WireframeSection label="Donation history" className="mb-12">
-			<SectionHeading id="donations">
-				{t("account.donations.heading")}
-			</SectionHeading>
-			{persona.donations.length > 0 ? (
-				<>
-					<p className="mb-4 font-mono text-meta text-gray-600">
-						{t("account.donations.total")}{" "}
-						<strong className="tabular-nums">{money(total)}</strong>.{" "}
-						{t("account.donations.thanks")}
-					</p>
-					<div className="overflow-x-auto border border-gray-300">
-						<table className="w-full min-w-[480px] border-collapse font-mono text-meta">
-							<caption className="sr-only">
-								{t("account.donations.heading")}
-							</caption>
-							<thead>
-								<tr className="border-b border-gray-300 bg-gray-50 text-left">
-									<th scope="col" className="px-4 py-2 font-medium">
-										{t("account.donations.date")}
-									</th>
-									<th scope="col" className="px-4 py-2 font-medium">
-										{t("account.donations.gift")}
-									</th>
-									<th scope="col" className="px-4 py-2 text-right font-medium">
-										{t("account.donations.amount")}
-									</th>
-									<th scope="col" className="px-4 py-2 font-medium">
-										{t("account.donations.receipt")}
-									</th>
-								</tr>
-							</thead>
-							<tbody>
-								{persona.donations.map((d) => (
-									<tr
-										key={d.date + d.description}
-										className="border-t border-gray-200"
-									>
-										<td className="px-4 py-2 tabular-nums">{d.date}</td>
-										<td className="px-4 py-2">{d.description}</td>
-										<td className="px-4 py-2 text-right tabular-nums">
-											{money(d.amount)}
-										</td>
-										<td className="px-4 py-2">
-											<span className="underline">
-												{t("account.donations.download")}
-											</span>
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</>
-			) : (
-				<Box dashed>
-					<p className="font-mono text-body">{t("account.donations.none")}</p>
-				</Box>
-			)}
-			{persona.membership && (
-				<p className="mt-3 font-mono text-meta text-gray-500">
-					{t("account.donations.levels")} {tiers[persona.membership.tier].name},{" "}
-					{persona.membership.memberSince}
-					{persona.membership.status === "lapsed"
-						? ` - ${persona.membership.validUntil}`
-						: ` ${t("account.donations.toNow")}`}
-				</p>
-			)}
-			<p className="mt-2 font-mono text-meta text-gray-500">
-				{t("account.donations.older")}
-			</p>
-		</WireframeSection>
-	);
-}
-
 function DonorContact({ persona }: { persona: Persona }) {
 	const c = persona.donorContact;
 	if (!c) return null;
@@ -534,7 +456,6 @@ function ProfileContent() {
 		{ label: t("account.payment.heading"), id: "payment" },
 		{ label: t("account.prefs.heading"), id: "preferences" },
 		{ label: t("account.fav.heading"), id: "favourite" },
-		{ label: t("account.donations.heading"), id: "donations" },
 		...(persona.donorContact
 			? [{ label: t("account.donorContact.heading"), id: "contact" }]
 			: []),
@@ -554,7 +475,6 @@ function ProfileContent() {
 				<Payment persona={persona} />
 				<Preferences key={`p-${persona.key}`} persona={persona} />
 				<Favourite />
-				<Donations persona={persona} />
 				<DonorContact persona={persona} />
 			</AccountShell>
 		</ScopePage>

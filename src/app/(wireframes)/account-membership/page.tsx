@@ -414,29 +414,15 @@ function Benefits({ m }: { m: Membership }) {
 	);
 }
 
-function History({ m }: { m: Membership }) {
+function OrdersLink() {
+	const href = useAccountHref();
 	return (
-		<WireframeSection label="Membership history" className="mb-10">
-			<SectionHeading>{t("account.membership.historyHeading")}</SectionHeading>
-			<ul className="border border-gray-300">
-				{m.history.map((h) => (
-					<li
-						key={h.date + h.description}
-						className="flex flex-wrap items-baseline justify-between gap-2 border-t border-gray-200 px-4 py-3 first:border-t-0"
-					>
-						<span className="flex flex-col">
-							<span className="font-mono text-body">{h.description}</span>
-							<span className="font-mono text-meta tabular-nums text-gray-500">
-								{h.date}
-							</span>
-						</span>
-						<span className="font-mono text-body tabular-nums">
-							{money(h.amount)}
-						</span>
-					</li>
-				))}
-			</ul>
-		</WireframeSection>
+		<p className="mb-10 font-mono text-meta text-gray-600">
+			{t("account.membership.paymentsInOrders")}{" "}
+			<Link href={href("/account-orders#history")} className="underline">
+				{t("account.membership.seeOrders")}
+			</Link>
+		</p>
 	);
 }
 
@@ -457,7 +443,7 @@ function MemberView({ persona, m }: { persona: Persona; m: Membership }) {
 			{m.status !== "lapsed" && <Codes m={m} />}
 			<Household m={m} />
 			<Benefits m={m} />
-			<History m={m} />
+			<OrdersLink />
 		</>
 	);
 }

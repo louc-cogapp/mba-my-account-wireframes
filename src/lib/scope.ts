@@ -58,10 +58,6 @@ export const scope: Record<string, ScopeEntry> = {
 		note: "Membership card story AC5",
 	},
 	"account-home/Next visit": { mvp: true, note: "Order history story" },
-	"account-home/Card shortcut": {
-		mvp: true,
-		note: "Membership card story",
-	},
 	"account-home/Quick actions": { mvp: true },
 	"account-home/Nudge": {
 		mvp: true,
@@ -104,10 +100,6 @@ export const scope: Record<string, ScopeEntry> = {
 		mvp: false,
 		note: "R-05, Ticketure support unconfirmed",
 	},
-	"account-membership/Membership history": {
-		mvp: true,
-		note: "Order history story. Past levels (R-07) possible fast follower",
-	},
 	"account-membership/Join": {
 		mvp: true,
 		note: "Logged-in non-members see the case for membership",
@@ -125,19 +117,24 @@ export const scope: Record<string, ScopeEntry> = {
 		note: "R-24, non-member donors",
 	},
 
-	// ── Visits ─────────────────────────────────────────────────────────
-	"account-visits/Upcoming visits": {
+	// ── Orders ─────────────────────────────────────────────────────────
+	"account-orders/Upcoming visits": {
 		mvp: true,
 		note: "Order history story",
 	},
-	"account-visits/Ticket actions": {
+	"account-orders/Ticket actions": {
 		mvp: true,
 		note: "QR, wallet, print, download, resend: upcoming visits only",
 	},
-	"account-visits/Past visits": {
+	"account-orders/Purchase history": {
 		mvp: true,
-		note: "12 months for MVP. R-08 asks for 2 years",
+		note: "Order history story: tickets and membership. 12 months for MVP, R-08 asks for 2 years",
 	},
+	"account-orders/Gifts in history": {
+		mvp: false,
+		note: "Donation history R-07, possible fast follower",
+	},
+	"account-orders/Type filter": { mvp: true },
 
 	// ── Events ─────────────────────────────────────────────────────────
 	"account-events/Your reservations": { mvp: true, note: "R-28" },
@@ -178,10 +175,6 @@ export const scope: Record<string, ScopeEntry> = {
 	"account-profile/Favourite exhibit": {
 		mvp: false,
 		note: "Delight: launch candidate",
-	},
-	"account-profile/Donation history": {
-		mvp: false,
-		note: "R-07 possible fast follower",
 	},
 	"account-profile/Donor relations contact": {
 		mvp: false,

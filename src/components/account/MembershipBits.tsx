@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { type Persona, tiers } from "@/lib/account";
 import { t } from "@/lib/strings";
 import { Button, Modal, QrPlaceholder } from "./ui";
@@ -102,10 +102,12 @@ export function CardModal({
 	persona,
 	open,
 	onClose,
+	children,
 }: {
 	persona: Persona;
 	open: boolean;
 	onClose: () => void;
+	children?: ReactNode;
 }) {
 	const m = persona.membership;
 	const holders =
@@ -152,6 +154,7 @@ export function CardModal({
 			<div className="mt-4">
 				<PassActions />
 			</div>
+			{children}
 		</Modal>
 	);
 }
