@@ -441,7 +441,7 @@ function Done({ entry }: { entry: Entry }) {
 						intro={t("signUp.done.intro")}
 					/>
 					<ButtonLink
-						href="/account-home?persona=non-member"
+						href="/account-overview?persona=non-member"
 						className="w-full"
 					>
 						{t("signUp.done.goToAccount")}

@@ -50,7 +50,7 @@ function Flow({ checkout }: { checkout: boolean }) {
 
 	function signIn() {
 		if (checkout) setStep("back-to-checkout");
-		else router.push("/account-home");
+		else router.push("/account-overview");
 	}
 
 	return (

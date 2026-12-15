@@ -35,7 +35,7 @@ function MainSiteContent() {
 					{loggedOut ? t("mainSite.loggedOut") : t("mainSite.body")}
 				</p>
 				<Link
-					href={href("/account-home")}
+					href={href("/account-overview")}
 					className="mt-8 inline-block border border-gray-500 px-4 py-2.5 font-mono text-meta hover:bg-gray-50"
 				>
 					{loggedOut ? t("mainSite.logBackIn") : t("mainSite.back")}

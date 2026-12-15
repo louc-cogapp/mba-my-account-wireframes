@@ -40,8 +40,8 @@ export interface WireframePage {
 
 export const pages: WireframePage[] = [
 	{
-		id: "account-home",
-		title: "My Account: Home",
+		id: "account-overview",
+		title: "My Account: Overview",
 		description:
 			"Logged-in landing page: greeting by membership type, next visit, card shortcut, quick actions and nudges",
 		status: "wip",
@@ -154,7 +154,7 @@ export const navigation: NavNode[] = [
 		label: "My Account",
 		href: "",
 		children: [
-			{ label: "Home", href: "/account-home" },
+			{ label: "Overview", href: "/account-overview" },
 			{ label: "Membership", href: "/account-membership" },
 			{ label: "Orders", href: "/account-orders" },
 			{ label: "Events", href: "/account-events" },

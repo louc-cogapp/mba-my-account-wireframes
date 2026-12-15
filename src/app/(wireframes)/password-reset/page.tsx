@@ -118,7 +118,7 @@ function PasswordResetContent() {
 							title={t("reset.doneTitle")}
 							intro={t("reset.doneIntro")}
 						/>
-						<ButtonLink href="/account-home" className="w-full">
+						<ButtonLink href="/account-overview" className="w-full">
 							{t("signUp.done.goToAccount")}
 						</ButtonLink>
 					</WireframeSection>

@@ -18,14 +18,14 @@ import PrimaryAction from "./PrimaryAction";
  */
 
 export type AccountSection =
-	| "home"
+	| "overview"
 	| "membership"
 	| "orders"
 	| "events"
 	| "profile";
 
 const NAV: { key: AccountSection; href: string }[] = [
-	{ key: "home", href: "/account-home" },
+	{ key: "overview", href: "/account-overview" },
 	{ key: "membership", href: "/account-membership" },
 	{ key: "orders", href: "/account-orders" },
 	{ key: "events", href: "/account-events" },
@@ -55,7 +55,7 @@ function AccountHeader() {
 			<header className="sticky top-0 z-30 border-b border-gray-300 bg-white">
 				<div className="mx-auto flex h-16 max-w-[var(--container-lg)] items-center justify-between gap-3 px-4 sm:px-8">
 					<Link
-						href={href("/account-home")}
+						href={href("/account-overview")}
 						className="flex items-center gap-2"
 						aria-label={t("account.shell.homeLabel")}
 					>
@@ -142,18 +142,11 @@ function BottomTabs({ active }: { active: AccountSection }) {
 
 function SideNav({ active }: { active: AccountSection }) {
 	const href = useAccountHref();
-	const persona = usePersona();
 	return (
 		<nav
 			aria-label={t("account.shell.navLabel")}
 			className="hidden w-56 shrink-0 py-8 lg:block"
 		>
-			<p className="mb-1 font-mono text-label uppercase tracking-[0.08em] text-gray-500">
-				{t("account.shell.signedInAs")}
-			</p>
-			<p className="mb-6 font-mono text-meta font-medium">
-				{persona.firstName} {persona.lastName}
-			</p>
 			<ul className="flex flex-col border-l border-gray-300">
 				{NAV.map((item) => {
 					const isActive = item.key === active;

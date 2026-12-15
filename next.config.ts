@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
 	turbopack: {
 		root: path.join(__dirname),
 	},
+	// Old links to the renamed My Account landing page keep working.
+	async redirects() {
+		return [
+			{
+				source: "/account-home",
+				destination: "/account-overview",
+				permanent: false,
+			},
+		];
+	},
 };
 
 export default nextConfig;

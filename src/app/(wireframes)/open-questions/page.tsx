@@ -161,7 +161,7 @@ const questions: Item[] = [
 	{
 		title: "Returning people to where they were after login",
 		detail:
-			"R-04: after logging in to reserve an event, people should land back on the event, not on My Account home.",
+			"R-04: after logging in to reserve an event, people should land back on the event, not on the My Account overview.",
 		refs: "R-04",
 	},
 	{

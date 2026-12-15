@@ -414,11 +414,11 @@ function EventsTeaser({ persona }: { persona: Persona }) {
 	);
 }
 
-function HomeContent() {
+function OverviewContent() {
 	const persona = usePersona();
 	return (
-		<ScopePage id="account-home">
-			<AccountShell active="home">
+		<ScopePage id="account-overview">
+			<AccountShell active="overview">
 				<LapsedBanner persona={persona} />
 				<Greeting persona={persona} />
 				<NextVisit persona={persona} />
@@ -430,10 +430,10 @@ function HomeContent() {
 	);
 }
 
-export default function AccountHomePage() {
+export default function AccountOverviewPage() {
 	return (
 		<Suspense>
-			<HomeContent />
+			<OverviewContent />
 		</Suspense>
 	);
 }

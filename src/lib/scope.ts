@@ -40,34 +40,34 @@ export const issue = jira;
  * inside <ScopePage id="homepage">.
  */
 export const scope: Record<string, ScopeEntry> = {
-	// ── Home ───────────────────────────────────────────────────────────
-	"account-home/Greeting": {
+	// ── Overview ───────────────────────────────────────────────────────────
+	"account-overview/Greeting": {
 		mvp: true,
 		note: "Message varies by membership type",
 	},
-	"account-home/Favourite exhibit": {
+	"account-overview/Favourite exhibit": {
 		mvp: false,
 		note: "Delight: launch candidate. Visual treatment in design phase",
 	},
-	"account-home/Effects slider": {
+	"account-overview/Effects slider": {
 		mvp: false,
 		note: "Delight: controls exhibit visual effects (design phase). Starts at lowest level with reduced motion",
 	},
-	"account-home/Lapsed banner": {
+	"account-overview/Lapsed banner": {
 		mvp: true,
 		note: "Membership card story AC5",
 	},
-	"account-home/Next visit": { mvp: true, note: "Order history story" },
-	"account-home/Quick actions": { mvp: true },
-	"account-home/Nudge": {
+	"account-overview/Next visit": { mvp: true, note: "Order history story" },
+	"account-overview/Quick actions": { mvp: true },
+	"account-overview/Nudge": {
 		mvp: true,
 		note: "Upgrade, renew, donate or join, by persona",
 	},
-	"account-home/Savings nudge": {
+	"account-overview/Savings nudge": {
 		mvp: false,
 		note: "Delight idea: needs past order totals from Ticketure",
 	},
-	"account-home/Member events": { mvp: true, note: "R-28" },
+	"account-overview/Member events": { mvp: true, note: "R-28" },
 
 	// ── Membership ─────────────────────────────────────────────────────
 	"account-membership/Membership summary": {
