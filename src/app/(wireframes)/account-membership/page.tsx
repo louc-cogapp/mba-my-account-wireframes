@@ -233,7 +233,14 @@ function Manage({ persona, m }: { persona: Persona; m: Membership }) {
 									? `${t("account.membership.autoRenewOn")} ${m.validUntil}.`
 									: `${t("account.membership.autoRenewOff")} ${m.validUntil}.`}
 							</p>
-							{autoRenew && (
+							{autoRenew && m.role === "secondary" && (
+								<p className="font-mono text-meta">
+									{t("account.membership.paidBy")}{" "}
+									{m.household.find((h) => h.role === "Primary cardholder")
+										?.name ?? ""}
+								</p>
+							)}
+							{autoRenew && m.role !== "secondary" && (
 								<p className="font-mono text-meta">
 									{t("account.membership.renewWith")}{" "}
 									{card
@@ -382,12 +389,19 @@ function Codes({ m }: { m: Membership }) {
 						{tiers[m.tier].name} {t("account.membership.noCodes")}
 					</p>
 					{m.status !== "lapsed" && (
-						<p className="mt-2 font-mono text-meta text-gray-600">
-							{t("account.membership.noCodesUpsell")}{" "}
-							<Link href={href(mainSite("membership"))} className="underline">
-								{t("account.membership.compareLevels")} &#8599;
-							</Link>
-						</p>
+						<>
+							<p className="mt-2 font-mono text-meta text-gray-600">
+								{t("account.membership.noCodesUpsell")}
+							</p>
+							<ButtonLink
+								href={href(mainSite("membership"))}
+								variant="secondary"
+								className="mt-4 w-full sm:w-auto"
+								external
+							>
+								{t("account.membership.compareLevels")}
+							</ButtonLink>
+						</>
 					)}
 				</Box>
 			)}

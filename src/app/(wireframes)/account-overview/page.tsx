@@ -244,7 +244,9 @@ function QuickActions({ persona }: { persona: Persona }) {
 					ext: true,
 				},
 		{
-			label: t("account.home.browseEvents"),
+			label: member
+				? t("account.home.browseEvents")
+				: t("account.home.browseEventsGeneral"),
 			to: href("/account-events"),
 			ext: false,
 		},
@@ -355,6 +357,7 @@ function Nudge({ persona }: { persona: Persona }) {
 
 function EventsTeaser({ persona }: { persona: Persona }) {
 	const href = useAccountHref();
+	const lapsed = persona.membership?.status === "lapsed";
 	const upcoming = events
 		.filter((e) => !e.past && e.kind !== "streaming")
 		.filter((e) => eventAccess(persona, e) !== "upgrade")
@@ -394,12 +397,19 @@ function EventsTeaser({ persona }: { persona: Persona }) {
 									{e.date}
 								</p>
 								<ButtonLink
-									href={href(`/account-events#${e.id}`)}
+									href={
+										access === "join" && lapsed
+											? href(mainSite("renew"))
+											: href(`/account-events#${e.id}`)
+									}
+									external={access === "join" && lapsed}
 									variant={access === "eligible" ? "primary" : "secondary"}
 									className="mt-auto w-full sm:w-auto"
 								>
 									{access === "join"
-										? t("account.events.joinCta")
+										? lapsed
+											? t("account.events.renewCta")
+											: t("account.events.joinCta")
 										: access === "reserved"
 											? t("account.events.viewReservation")
 											: t("account.events.reserveLink")}

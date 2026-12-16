@@ -204,27 +204,38 @@ function EventAction({
 			<p className="font-mono text-meta text-gray-600">
 				{t("account.events.joinLine")}
 			</p>
-			<ButtonLink
-				href={href("/account-membership")}
-				variant="secondary"
-				className="w-full sm:w-auto"
-			>
-				{t("account.events.joinCta")}
-			</ButtonLink>
+			<JoinOrRenew className="w-full sm:w-auto" />
 		</div>
+	);
+}
+
+/** Lapsed members are asked to renew; everyone else to join. */
+function JoinOrRenew({ className = "" }: { className?: string }) {
+	const href = useAccountHref();
+	const lapsed = usePersona().membership?.status === "lapsed";
+	return (
+		<ButtonLink
+			href={lapsed ? href(mainSite("renew")) : href("/account-membership")}
+			variant="secondary"
+			className={className}
+			external={lapsed}
+		>
+			{lapsed ? t("account.events.renewCta") : t("account.events.joinCta")}
+		</ButtonLink>
 	);
 }
 
 function ExtraCta({ member, cta }: { member: boolean; cta: string }) {
 	const href = useAccountHref();
+	if (!member) return <JoinOrRenew className="mt-4 w-full sm:w-auto" />;
 	return (
 		<ButtonLink
-			href={member ? href(mainSite("live")) : href("/account-membership")}
+			href={href(mainSite("live"))}
 			variant="secondary"
 			className="mt-4 w-full sm:w-auto"
-			external={member}
+			external
 		>
-			{member ? cta : t("account.events.joinCta")}
+			{cta}
 		</ButtonLink>
 	);
 }

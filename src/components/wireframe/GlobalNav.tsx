@@ -46,7 +46,7 @@ export default function GlobalNav() {
 	};
 
 	// Top-level items with children become dropdowns; others are plain links.
-	// Skip the "Home" item (href "/") — the logo handles that.
+	// Skip the "Home" item (href "/"), the logo handles that.
 	const items = navigation.filter((n) => n.href !== "/");
 
 	return (

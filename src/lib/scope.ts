@@ -67,10 +67,6 @@ export const scope: Record<string, ScopeEntry> = {
 		mvp: true,
 		note: "Upgrade, renew, donate or join, by persona",
 	},
-	"account-overview/Savings nudge": {
-		mvp: false,
-		note: "Delight idea: needs past order totals from Ticketure",
-	},
 	"account-overview/Member events": { mvp: true, note: "R-28" },
 
 	// ── Membership ─────────────────────────────────────────────────────
@@ -107,10 +103,6 @@ export const scope: Record<string, ScopeEntry> = {
 	"account-membership/Join": {
 		mvp: true,
 		note: "Logged-in non-members see the case for membership",
-	},
-	"account-membership/Savings nudge": {
-		mvp: false,
-		note: "Delight idea: needs past order totals",
 	},
 	"account-membership/Link existing membership": {
 		mvp: false,

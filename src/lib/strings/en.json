@@ -630,5 +630,8 @@
 	"account.home.volunteer": "Volunteer",
 	"account.events.liveCta": "Watch Aquarium Live",
 	"account.events.shorelinesCta": "Read Shorelines",
-	"mainSite.dest.live": "Aquarium Live / Shorelines (members)"
+	"mainSite.dest.live": "Aquarium Live / Shorelines (members)",
+	"account.events.renewCta": "Renew membership",
+	"account.home.browseEventsGeneral": "Events",
+	"account.membership.paidBy": "Paid by"
 }
