@@ -165,6 +165,11 @@ const questions: Item[] = [
 		refs: "R-04",
 	},
 	{
+		title: "Passwords or one-time codes",
+		detail:
+			"If MBA chooses one-time email codes, there are no passwords: sign-up, password reset and the set-password invite go away, and existing members are given logins just in time on first sign-in. See Sign in > One-time code and blueprint journey 6B.",
+	},
+	{
 		title: "My account theme list",
 		detail:
 			"Four themes for now (Into the Deep, Jellies, Kelp Forest, Sea otters). Confirm whether the list comes from the CMS taxonomy. Visual changes per theme are for the design phase.",

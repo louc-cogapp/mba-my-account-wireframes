@@ -218,6 +218,14 @@ export const scope: Record<string, ScopeEntry> = {
 	"sign-in/Sign-in form": { mvp: true },
 	"sign-in/Social sign-in": { mvp: true },
 	"sign-in/Return to checkout": { mvp: true, note: "R-04" },
+	"sign-in/One-time code: email": {
+		mvp: true,
+		note: "Only if MBA chooses one-time codes. Blueprint 6B",
+	},
+	"sign-in/One-time code: enter code": {
+		mvp: true,
+		note: "Only if MBA chooses one-time codes. Blueprint 6B",
+	},
 	"password-reset/Request reset": { mvp: true },
 	"password-reset/Reset email sent": { mvp: true },
 	"password-reset/Set new password": { mvp: true },
