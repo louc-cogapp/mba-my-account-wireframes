@@ -7,6 +7,8 @@ interface Item {
 	title: string;
 	detail: string;
 	refs?: string;
+	/** Confirmed by MBA. */
+	confirmed?: string;
 }
 
 /** Content for this page. Sources: Jira stories PDF, Mem/Dev requirements
@@ -18,10 +20,11 @@ const decisions: Item[] = [
 			"A sticky logo bar with the Aquarium website link and Log out. Under it on mobile, one primary button that scrolls away: Show my card for members, My tickets for guests with a booked visit, Buy tickets otherwise, Renew for lapsed members. Two section nav options to compare: bottom tabs on mobile with a side nav on desktop, or a scrolling tab strip at every size.",
 	},
 	{
-		title: "Anyone can log in",
+		title: "Anyone can create an account and log in",
 		detail:
-			"Members, ticket buyers, donors, staff, volunteers and affiliates. The persona switcher shows seven test accounts.",
+			"Not just members: ticket buyers, donors, board members, volunteers and other affiliates can all create an account. The persona switcher shows ten test accounts.",
 		refs: "R-24, Order history story",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
 	},
 	{
 		title: "Orders holds every purchase",
@@ -64,12 +67,6 @@ const inconsistencies: Item[] = [
 		detail:
 			"The Jira profile story lets guests change email with a verification link and no staff review. R-11B says email changes need Membership approval. The journey flowchart shows self-service (Auth0 > Salesforce > Ticketure). Wireframes assume approval via a message.",
 		refs: "Profile story AC4-5, R-11B, journey flowchart",
-	},
-	{
-		title: "Who gets a login",
-		detail:
-			"The draft membership flow only provisions an Auth0 user for membership purchases. Ticket buyers and non-member donors also need accounts (R-24).",
-		refs: "Draft membership flow, R-24",
 	},
 	{
 		title: "Which system sends the activation email",
@@ -194,6 +191,11 @@ function List({ items }: { items: Item[] }) {
 					<p className="mt-2 font-mono text-meta leading-[1.6] text-gray-700">
 						{item.detail}
 					</p>
+					{item.confirmed && (
+						<p className="mt-2 font-mono text-meta font-medium">
+							&#10003; {item.confirmed}
+						</p>
+					)}
 					{item.refs && (
 						<p className="mt-2 font-mono text-label uppercase tracking-[0.08em] text-gray-500">
 							{item.refs}
