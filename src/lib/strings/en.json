@@ -129,7 +129,6 @@
 	"account.home.watch": "Watch the",
 	"account.home.changeExhibit": "Change",
 	"account.home.nextVisit": "Next visit",
-	"account.home.noVisit": "No visits booked.",
 	"account.home.viewTickets": "View tickets",
 	"account.home.bookMember": "Book member tickets",
 	"account.home.buyTickets": "Buy tickets",
@@ -250,7 +249,6 @@
 	"account.visits.purchasedBy": "Purchased by",
 	"account.visits.resend": "Resend confirmation email",
 	"account.visits.resent": "Sent to",
-	"account.visits.none": "You have no upcoming visits.",
 	"account.visits.tickets": "tickets",
 	"account.visits.details": "Details",
 	"account.visits.redeemed": "Used",
@@ -574,5 +572,7 @@
 	"auth.stepLabel": "Step",
 	"auth.stepHint": "Wireframe control: jump to any screen or state",
 	"notes.toggle": "Notes",
-	"account.nav.overview": "Overview"
+	"account.nav.overview": "Overview",
+	"account.noVisit.title": "Nothing booked yet.",
+	"account.noVisit.body": "Your next visit is just a few taps away."
 }

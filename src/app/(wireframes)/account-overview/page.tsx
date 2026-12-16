@@ -216,7 +216,12 @@ function NextVisit({ persona }: { persona: Persona }) {
 					<p className="font-mono text-label uppercase tracking-[0.08em] text-gray-500">
 						{t("account.home.nextVisit")}
 					</p>
-					<p className="font-mono text-body">{t("account.home.noVisit")}</p>
+					<p className="font-mono text-body">
+						<strong className="font-semibold">
+							{t("account.noVisit.title")}
+						</strong>{" "}
+						{t("account.noVisit.body")}
+					</p>
 					<ButtonLink
 						href={href(
 							mainSite(isMember(persona) ? "member-tickets" : "tickets"),

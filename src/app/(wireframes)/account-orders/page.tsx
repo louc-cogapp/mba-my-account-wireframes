@@ -315,7 +315,12 @@ function OrdersContent() {
 						</div>
 					) : (
 						<Box dashed className="flex flex-col gap-3">
-							<p className="font-mono text-body">{t("account.visits.none")}</p>
+							<p className="font-mono text-body">
+								<strong className="font-semibold">
+									{t("account.noVisit.title")}
+								</strong>{" "}
+								{t("account.noVisit.body")}
+							</p>
 							<div>{bookCta}</div>
 						</Box>
 					)}
