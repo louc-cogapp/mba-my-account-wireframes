@@ -172,7 +172,7 @@ const questions: Item[] = [
 	{
 		title: "Board and volunteer ticket allowances",
 		detail:
-			"Volunteer allowances come from the Ticketing requirements (Alumni 12, Limited 18, Regular 36, VAP 6, resetting each January; Teen Conservation Leaders by program dates). Board members get 36. Still to confirm: whether the board allowance also resets each January, whether unused tickets roll over, whether volunteers see member events, and whether groups with large allowances should book against their allowance at checkout rather than handle up to 36 codes.",
+			"Volunteer allowances come from the Ticketing requirements (Alumni 12, Limited 18, Regular 36, VAP 6, resetting each January; Teen Conservation Leaders by program dates). Board members get 36. Still to confirm: whether the board allowance also resets each January, whether unused tickets roll over, whether volunteers see member events, and how booking for a group works: each code covers one ticket, so can several codes go into one Ticketure order, can people share several at once, or could logged-in board members and volunteers book against their allowance at checkout without codes?",
 		refs: "R-24, Ticketing PDF",
 	},
 ];
