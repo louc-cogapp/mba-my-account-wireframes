@@ -58,34 +58,40 @@ export const scope: Record<string, ScopeEntry> = {
 		note: "Membership card story AC5",
 	},
 	"account-overview/Next visit": { mvp: true, note: "Order history story" },
-	"account-overview/Quick actions": { mvp: true },
+	"account-overview/Quick actions": {
+		mvp: true,
+		note: "Can be CMS editable per user type",
+	},
 	"account-overview/Plan your next visit": {
 		mvp: true,
-		note: "Ticket buyers and volunteers. Exhibit cards from Craft",
+		note: "Ticket buyers and volunteers. Suggested content: uses the related content block, editable in the CMS for each user type",
 	},
 	"account-overview/Nudge": {
 		mvp: true,
-		note: "Upgrade, renew, donate or join, by persona",
+		note: "Can be CMS editable per user type: upgrade, renew, donate or join",
 	},
-	"account-overview/Member events": { mvp: true, note: "R-28" },
+	"account-overview/Member events": {
+		mvp: true,
+		note: "Suggested content: uses the related content block, editable in the CMS for each user type",
+	},
 
 	// ── Membership ─────────────────────────────────────────────────────
 	"account-membership/Membership summary": {
 		mvp: true,
-		note: "Membership card story, R-14",
+		note: "Membership card story",
 	},
 	"account-membership/Membership cards": {
 		mvp: true,
-		note: "One per adult cardholder, wallet passes (R-01)",
+		note: "One per adult cardholder, wallet passes",
 	},
-	"account-membership/Household": { mvp: true, note: "R-03" },
+	"account-membership/Household": { mvp: true },
 	"account-membership/Household change request": {
 		mvp: true,
-		note: "Second adult name needs Membership approval (R-11B)",
+		note: "Second adult name needs Membership approval",
 	},
 	"account-membership/Add a child": {
 		mvp: false,
-		note: "R-11A, depends on age validation in Ticketure",
+		note: "Depends on age validation in Ticketure",
 	},
 	"account-membership/Guest pass codes": {
 		mvp: true,
@@ -94,11 +100,11 @@ export const scope: Record<string, ScopeEntry> = {
 	"account-membership/Benefits": { mvp: true },
 	"account-membership/Manage membership": {
 		mvp: true,
-		note: "Auto-renew R-12. Renew and upgrade link to membership landing page",
+		note: "Renew and upgrade link to membership landing page",
 	},
 	"account-membership/Ticket allowance": {
 		mvp: false,
-		note: "R-05, Ticketure support unconfirmed",
+		note: "Ticketure support unconfirmed",
 	},
 	"account-membership/Join": {
 		mvp: true,
@@ -110,11 +116,11 @@ export const scope: Record<string, ScopeEntry> = {
 	},
 	"account-membership/Donor benefits": {
 		mvp: true,
-		note: "R-24, non-member donors",
+		note: "Non-member donors",
 	},
 	"account-membership/Affiliate benefits": {
 		mvp: true,
-		note: "R-24 (board). Volunteers: confirm scope. Comp allowances are placeholders",
+		note: "Board members and volunteers. Volunteers: confirm scope",
 	},
 
 	// ── Orders ─────────────────────────────────────────────────────────
@@ -128,37 +134,33 @@ export const scope: Record<string, ScopeEntry> = {
 	},
 	"account-orders/Purchase history": {
 		mvp: true,
-		note: "Order history story. 12 months at launch, 2 years later (R-08)",
+		note: "Order history story. 12 months at launch, 2 years later",
 	},
 	"account-orders/Gifts in history": {
 		mvp: false,
-		note: "Donation history R-07, possible fast follower",
+		note: "Donation history, possible fast follower",
 	},
 	"account-orders/Type filter": { mvp: true },
 
 	// ── Events ─────────────────────────────────────────────────────────
-	"account-events/Your reservations": { mvp: true, note: "R-28" },
+	"account-events/Your reservations": { mvp: true },
 	"account-events/Upcoming events": {
 		mvp: true,
-		note: "R-28, eligibility by membership level",
+		note: "Eligibility by membership level",
 	},
 	"account-events/Donor RSVP": {
 		mvp: false,
-		note: "R-09 / R-29 fast follower",
+		note: "Fast follower",
 	},
 	"account-events/Aquarium Live and Shorelines": {
 		mvp: false,
-		note: "R-17 possible fast follower",
-	},
-	"account-events/Past events": {
-		mvp: true,
-		note: "Content from the member and donor events listing",
+		note: "Possible fast follower",
 	},
 
 	// ── Profile ────────────────────────────────────────────────────────
 	"account-profile/Personal details": {
 		mvp: true,
-		note: "Profile details story, R-11A, R-13",
+		note: "Profile details story",
 	},
 	"account-profile/Email change request": {
 		mvp: true,
@@ -167,18 +169,18 @@ export const scope: Record<string, ScopeEntry> = {
 	"account-profile/Password": { mvp: true, note: "Profile details story" },
 	"account-profile/Billing and payment": {
 		mvp: true,
-		note: "Billing story: saved card management is MVP (R-23 had it as fast follower)",
+		note: "Billing story: saved card management is MVP",
 	},
-	"account-profile/Recurring payments": { mvp: true, note: "R-12" },
-	"account-profile/Contact preferences": { mvp: true, note: "R-10" },
-	"account-profile/SMS sign-up": { mvp: false, note: "R-15" },
+	"account-profile/Recurring payments": { mvp: true },
+	"account-profile/Contact preferences": { mvp: true },
+	"account-profile/SMS sign-up": { mvp: false },
 	"account-profile/My account theme": {
 		mvp: false,
 		note: "Not MVP. Maps to Salesforce (e.g. interests) so it can be tracked",
 	},
 	"account-profile/Donor relations contact": {
 		mvp: false,
-		note: "R-16 possible fast follower",
+		note: "Possible fast follower",
 	},
 
 	// ── Signed out ─────────────────────────────────────────────────────
@@ -217,7 +219,7 @@ export const scope: Record<string, ScopeEntry> = {
 	},
 	"sign-in/Sign-in form": { mvp: true },
 	"sign-in/Social sign-in": { mvp: true },
-	"sign-in/Return to checkout": { mvp: true, note: "R-04" },
+	"sign-in/Return to checkout": { mvp: true },
 	"sign-in/One-time code: email": {
 		mvp: true,
 		note: "Only if MBA chooses one-time codes. Blueprint 6B",

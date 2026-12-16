@@ -242,7 +242,7 @@ function ExtraCta({ member, cta }: { member: boolean; cta: string }) {
 
 function EventsContent() {
 	const persona: Persona = usePersona();
-	const href = useAccountHref();
+	const _href = useAccountHref();
 	const [extra, setExtra] = useState<{ eventId: string; tickets: number }[]>(
 		[],
 	);
@@ -253,7 +253,6 @@ function EventsContent() {
 		reservations: [...persona.reservations, ...extra],
 	};
 	const upcoming = events.filter((e) => !e.past && e.kind !== "streaming");
-	const past = events.filter((e) => e.past);
 	const reserved = upcoming.filter((e) => eventAccess(p, e) === "reserved");
 	const member = isMember(persona);
 
@@ -379,42 +378,6 @@ function EventsContent() {
 							/>
 						</Box>
 					</div>
-				</WireframeSection>
-
-				<WireframeSection label="Past events">
-					<SectionHeading>{t("account.events.past")}</SectionHeading>
-					<p className="mb-4 max-w-prose font-mono text-meta text-gray-600">
-						{t("account.events.pastIntro")}
-					</p>
-					<ul className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
-						{past.map((e) => (
-							<li key={e.id} className="flex flex-col gap-2">
-								<ImagePlaceholder
-									aspect="4/3"
-									label={`[${t("account.events.photo")}]`}
-								/>
-								{persona.attended.includes(e.id) && (
-									<div>
-										<Tag>{t("account.events.youWereThere")}</Tag>
-									</div>
-								)}
-								<h3 className="font-mono text-meta font-medium leading-snug">
-									{e.title}
-								</h3>
-								<p className="font-mono text-label tabular-nums text-gray-500">
-									{e.date}
-								</p>
-							</li>
-						))}
-					</ul>
-					<ButtonLink
-						href={href(mainSite("events"))}
-						variant="secondary"
-						className="mt-6"
-						external
-					>
-						{t("account.events.allOnSite")}
-					</ButtonLink>
 				</WireframeSection>
 
 				<ReserveModal

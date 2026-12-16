@@ -64,7 +64,7 @@ export const pages: WireframePage[] = [
 		id: "account-events",
 		title: "My Account: Events",
 		description:
-			"Member and donor events: reservations, upcoming events by eligibility, RSVPs, past events",
+			"Member and donor events: reservations, upcoming events by eligibility, RSVPs",
 		status: "wip",
 	},
 	{
