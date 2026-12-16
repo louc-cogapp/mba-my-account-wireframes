@@ -20,13 +20,8 @@ import {
 	Tag,
 	Toggle,
 } from "@/components/account/ui";
+import { ScopeMark, WireframeSection } from "@/components/wireframe";
 import {
-	ImagePlaceholder,
-	ScopeMark,
-	WireframeSection,
-} from "@/components/wireframe";
-import {
-	admissionSpend,
 	type Membership,
 	memberBenefits,
 	money,
@@ -479,7 +474,6 @@ function MemberView({ persona, m }: { persona: Persona; m: Membership }) {
 
 function JoinView({ persona }: { persona: Persona }) {
 	const href = useAccountHref();
-	const spend = admissionSpend(persona);
 	const boughtYouth = persona.visits.some((v) =>
 		v.lines.some((l) => l.label.toLowerCase().includes("youth")),
 	);
@@ -487,112 +481,70 @@ function JoinView({ persona }: { persona: Persona }) {
 
 	return (
 		<WireframeSection label="Join">
-			<ImagePlaceholder
-				aspect="16/7"
-				label={t("account.join.hero")}
-				className="mb-6 border border-gray-300"
-			/>
 			<PageHeader
 				title={t("account.join.title")}
 				intro={t("account.join.intro")}
 			/>
 
-			{spend > 0 && (
-				<div className="mb-8">
-					<ScopeMark label="Savings nudge">
-						<Box>
-							<p className="font-mono text-label uppercase tracking-[0.08em] text-gray-500">
-								{t("account.join.yearKicker")}
-							</p>
-							<p className="mt-2 font-mono text-card font-medium">
-								{t("account.home.savings1")} {money(spend)}{" "}
-								{t("account.home.savings2")} {tiers[suggested].name}{" "}
-								{t("account.home.savings3")} {money(tiers[suggested].price)}.
-							</p>
-							<p className="mt-2 font-mono text-meta text-gray-600">
-								{persona.visits.length} {t("account.join.visitsCount")}
-							</p>
-						</Box>
-					</ScopeMark>
-				</div>
-			)}
+			<ScopeMark label="Link existing membership">
+				<p className="mb-10 border-y border-gray-200 py-3 font-mono text-meta text-gray-600">
+					{t("account.join.linkHeading")} {t("account.join.linkBody")}{" "}
+					<button type="button" className="underline">
+						{t("account.join.linkCta")}
+					</button>
+				</p>
+			</ScopeMark>
 
 			<SectionHeading>{t("account.join.benefitsHeading")}</SectionHeading>
-			<ul className="mb-10 grid grid-cols-1 gap-2 sm:grid-cols-2">
+			<ul className="mb-10 flex max-w-prose list-disc flex-col gap-1 pl-5 font-mono text-body leading-[1.7] text-gray-700">
 				{memberBenefits.map((b) => (
-					<li
-						key={b}
-						className="border border-gray-300 px-4 py-3 font-mono text-meta"
-					>
-						{b}
-					</li>
+					<li key={b}>{b}</li>
 				))}
 			</ul>
 
 			<SectionHeading>{t("account.join.levelsHeading")}</SectionHeading>
-			<ul className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			<ul className="mb-6 flex flex-col border-t border-gray-200">
 				{tierOrder.map((key) => {
 					const tier = tiers[key];
-					const isSuggested = key === suggested;
 					return (
 						<li
 							key={key}
-							className={`flex flex-col gap-3 border p-4 ${isSuggested ? "border-2 border-gray-800" : "border-gray-300"}`}
+							className="flex flex-col gap-1 border-b border-gray-200 py-3"
 						>
-							{isSuggested && <Tag>{t("account.join.suggested")}</Tag>}
-							<div className="flex items-baseline justify-between">
-								<h3 className="font-mono text-card font-medium">{tier.name}</h3>
+							<div className="flex items-baseline justify-between gap-4">
+								<span className="flex flex-wrap items-center gap-2 font-mono text-body font-medium">
+									{tier.name}
+									{key === suggested && (
+										<Tag>{t("account.join.suggested")}</Tag>
+									)}
+								</span>
 								<span className="font-mono text-body tabular-nums">
 									{money(tier.price)}
 								</span>
 							</div>
-							<ul className="list-disc pl-5 font-mono text-meta leading-[1.6] text-gray-600">
-								{tier.summary.map((s) => (
-									<li key={s}>{s}</li>
-								))}
-							</ul>
-							<ButtonLink
-								href={href(mainSite("membership"))}
-								variant={isSuggested ? "primary" : "secondary"}
-								className="mt-auto"
-								external
-							>
-								{t("account.join.joinCta")} {tier.name}
-							</ButtonLink>
+							<span className="font-mono text-meta text-gray-500">
+								{tier.summary[0]}
+							</span>
 						</li>
 					);
 				})}
 			</ul>
+			<ButtonLink
+				href={href(mainSite("membership"))}
+				variant="secondary"
+				className="mb-10 w-full sm:w-auto"
+				external
+			>
+				{t("account.join.compareCta")}
+			</ButtonLink>
 
-			<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-				<Box>
-					<h3 className="font-mono text-card font-medium">
-						{t("account.join.giftHeading")}
-					</h3>
-					<p className="mt-2 font-mono text-meta text-gray-600">
-						{t("account.join.giftBody")}
-					</p>
-					<Link
-						href={href(mainSite("gift"))}
-						className="mt-3 inline-block font-mono text-meta underline"
-					>
-						{t("account.join.giftCta")} &#8599;
-					</Link>
-				</Box>
-				<ScopeMark label="Link existing membership">
-					<Box>
-						<h3 className="font-mono text-card font-medium">
-							{t("account.join.linkHeading")}
-						</h3>
-						<p className="mt-2 font-mono text-meta text-gray-600">
-							{t("account.join.linkBody")}
-						</p>
-						<Button variant="secondary" className="mt-3">
-							{t("account.join.linkCta")}
-						</Button>
-					</Box>
-				</ScopeMark>
-			</div>
+			<p className="font-mono text-meta text-gray-600">
+				{t("account.join.giftBody")}{" "}
+				<Link href={href(mainSite("gift"))} className="underline">
+					{t("account.join.giftCta")} &#8599;
+				</Link>
+			</p>
+			<ReviewNote>{t("account.join.note")}</ReviewNote>
 		</WireframeSection>
 	);
 }

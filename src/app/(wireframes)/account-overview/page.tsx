@@ -10,13 +10,14 @@ import {
 	WireframeSection,
 } from "@/components/wireframe";
 import {
-	admissionSpend,
 	eventAccess,
 	events,
 	exhibits,
+	featuredExhibits,
 	isMember,
 	money,
 	type Persona,
+	showsVisitPlanning,
 	tiers,
 	visitTotal,
 } from "@/lib/account";
@@ -336,8 +337,18 @@ function Nudge({ persona }: { persona: Persona }) {
 	}
 	if (!key) return null;
 	cta = t(`account.home.nudge.${key}.cta`);
-	const spend = admissionSpend(persona);
-
+	if (key === "join") {
+		return (
+			<WireframeSection label="Nudge" className="mt-10">
+				<p className="border-t border-gray-200 pt-4 font-mono text-meta text-gray-600">
+					{t("account.home.nudge.join.quiet")}{" "}
+					<Link href={to} className="underline">
+						{t("account.home.nudge.join.quietLink")}
+					</Link>
+				</p>
+			</WireframeSection>
+		);
+	}
 	return (
 		<WireframeSection label="Nudge" className="mt-10">
 			<Box dashed>
@@ -350,18 +361,6 @@ function Nudge({ persona }: { persona: Persona }) {
 				<p className="mt-2 max-w-prose font-mono text-body text-gray-600">
 					{t(`account.home.nudge.${key}.body`)}
 				</p>
-				{key === "join" && spend > 0 && (
-					<div className="mt-4">
-						<ScopeMark label="Savings nudge">
-							<p className="border border-gray-300 bg-gray-50 px-3 py-2 font-mono text-meta">
-								{t("account.home.savings1")} <strong>{money(spend)}</strong>{" "}
-								{t("account.home.savings2")} {tiers.family.name}{" "}
-								{t("account.home.savings3")}{" "}
-								<strong>{money(tiers.family.price)}</strong>.
-							</p>
-						</ScopeMark>
-					</div>
-				)}
 				<div className="mt-4">
 					<ButtonLink
 						href={to}
@@ -434,6 +433,52 @@ function EventsTeaser({ persona }: { persona: Persona }) {
 	);
 }
 
+function PlanVisit() {
+	const href = useAccountHref();
+	return (
+		<WireframeSection label="Plan your next visit" className="mt-10">
+			<SectionHeading
+				action={
+					<Link
+						href={href(mainSite("schedule"))}
+						className="font-mono text-meta underline"
+					>
+						{t("account.home.dailySchedule")} &#8599;
+					</Link>
+				}
+			>
+				{t("account.home.planVisit")}
+			</SectionHeading>
+			<ul className="flex flex-col gap-6">
+				{featuredExhibits.map((e) => (
+					<li key={e.key} className="relative border border-gray-300">
+						<ImagePlaceholder aspect="16/9" label={`[${e.name} photo]`} />
+						<div className="flex flex-col gap-3 bg-gray-900 p-4 text-white sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:p-6">
+							<div className="flex flex-col gap-1">
+								<span className="font-mono text-label uppercase tracking-[0.08em] text-gray-300">
+									{t("account.home.exhibitKicker")}
+								</span>
+								<h3 className="font-mono text-section font-semibold leading-tight tracking-tight">
+									{e.name}
+								</h3>
+								<p className="max-w-prose font-mono text-meta leading-[1.6] text-gray-200">
+									{e.blurb}
+								</p>
+							</div>
+							<Link
+								href={href(mainSite("exhibits"))}
+								className="shrink-0 self-start border-2 border-white px-4 py-2 font-mono text-meta sm:self-end"
+							>
+								{t("account.home.exploreExhibit")}
+							</Link>
+						</div>
+					</li>
+				))}
+			</ul>
+		</WireframeSection>
+	);
+}
+
 function OverviewContent() {
 	const persona = usePersona();
 	return (
@@ -444,7 +489,11 @@ function OverviewContent() {
 				<NextVisit persona={persona} />
 				<QuickActions persona={persona} />
 				<Nudge persona={persona} />
-				<EventsTeaser persona={persona} />
+				{showsVisitPlanning(persona) ? (
+					<PlanVisit />
+				) : (
+					<EventsTeaser persona={persona} />
+				)}
 			</AccountShell>
 		</ScopePage>
 	);

@@ -115,6 +115,27 @@ export const exhibits: Exhibit[] = [
 	{ key: "sea-otters", name: "Sea otters", cam: "Sea Otter Cam" },
 ];
 
+/** Exhibits promoted to non-members in "Plan your next visit". */
+export const featuredExhibits = [
+	{
+		key: "ocean-in-motion",
+		name: "Ocean in Motion",
+		blurb:
+			"Our newest exhibit invites the young and young at heart to play, move, and connect with ocean animals.",
+	},
+	{
+		key: "into-the-deep",
+		name: "Into the Deep",
+		blurb:
+			"Our Into the Deep exhibit explores the dark abyss that is mostly out of sight, but thriving with life.",
+	},
+];
+
+/** Ticket buyers and volunteers see visit planning, not member events. */
+export function showsVisitPlanning(p: Persona): boolean {
+	return (!p.membership && !p.affiliation) || p.affiliation === "volunteer";
+}
+
 // ── Events (from the Member & donor events listing) ─────────────────
 
 export type EventKind = "member" | "donor" | "streaming";

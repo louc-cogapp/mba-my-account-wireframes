@@ -59,6 +59,10 @@ export const scope: Record<string, ScopeEntry> = {
 	},
 	"account-overview/Next visit": { mvp: true, note: "Order history story" },
 	"account-overview/Quick actions": { mvp: true },
+	"account-overview/Plan your next visit": {
+		mvp: true,
+		note: "Ticket buyers and volunteers. Exhibit cards from Craft",
+	},
 	"account-overview/Nudge": {
 		mvp: true,
 		note: "Upgrade, renew, donate or join, by persona",
