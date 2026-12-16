@@ -19,7 +19,7 @@ const decisions: Item[] = [
 	{
 		title: "My Account is a microsite inside the website",
 		detail:
-			"A sticky logo bar with the Aquarium website link and Log out. Under it on mobile, one primary button that scrolls away: Show my card for members, My tickets for guests with a booked visit, Buy tickets otherwise, Renew for lapsed members. Two section nav options to compare: bottom tabs on mobile with a side nav on desktop, or a scrolling tab strip at every size.",
+			"A sticky logo bar with the Aquarium website link and Log out. Under it on mobile, one primary button that scrolls away: Show my card for members, My tickets for guests with a booked visit, Buy tickets otherwise, Renew for lapsed members. Section nav is a scrolling tab strip under the header at every size (the bottom tabs option was dropped on 16 Dec).",
 	},
 	{
 		title: "Anyone can create an account and log in",
