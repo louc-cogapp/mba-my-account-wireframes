@@ -377,7 +377,7 @@ function Household({ m }: { m: Membership }) {
 function Codes({ m }: { m: Membership }) {
 	const href = useAccountHref();
 	return (
-		<WireframeSection label="Guest passes and codes" className="mb-10">
+		<WireframeSection label="Guest pass codes" className="mb-10">
 			<SectionHeading id="codes">
 				{t("account.membership.codesHeading")}
 			</SectionHeading>

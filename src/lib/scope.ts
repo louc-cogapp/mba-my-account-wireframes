@@ -87,9 +87,9 @@ export const scope: Record<string, ScopeEntry> = {
 		mvp: false,
 		note: "R-11A, depends on age validation in Ticketure",
 	},
-	"account-membership/Guest passes and codes": {
+	"account-membership/Guest pass codes": {
 		mvp: true,
-		note: "Redemption code display story",
+		note: "Redemption code display story. Codes for all pass types (confirmed)",
 	},
 	"account-membership/Benefits": { mvp: true },
 	"account-membership/Manage membership": {
@@ -106,7 +106,7 @@ export const scope: Record<string, ScopeEntry> = {
 	},
 	"account-membership/Link existing membership": {
 		mvp: false,
-		note: "Open question: how existing members connect a login",
+		note: "Nice to have. Unknown how it would work",
 	},
 	"account-membership/Donor benefits": {
 		mvp: true,
@@ -128,7 +128,7 @@ export const scope: Record<string, ScopeEntry> = {
 	},
 	"account-orders/Purchase history": {
 		mvp: true,
-		note: "Order history story: tickets and membership. 12 months for MVP, R-08 asks for 2 years",
+		note: "Order history story. 12 months at launch, 2 years later (R-08)",
 	},
 	"account-orders/Gifts in history": {
 		mvp: false,
@@ -162,19 +162,19 @@ export const scope: Record<string, ScopeEntry> = {
 	},
 	"account-profile/Email change request": {
 		mvp: true,
-		note: "Decision: no direct email edits. Conflicts with Jira profile story",
+		note: "Email changes are requested (confirmed)",
 	},
 	"account-profile/Password": { mvp: true, note: "Profile details story" },
 	"account-profile/Billing and payment": {
 		mvp: true,
-		note: "Billing story. R-23 lists saved cards as fast follower",
+		note: "Billing story: saved card management is MVP (R-23 had it as fast follower)",
 	},
 	"account-profile/Recurring payments": { mvp: true, note: "R-12" },
 	"account-profile/Contact preferences": { mvp: true, note: "R-10" },
 	"account-profile/SMS sign-up": { mvp: false, note: "R-15" },
 	"account-profile/My account theme": {
 		mvp: false,
-		note: "Delight: launch candidate. Four themes to start",
+		note: "Not MVP. Maps to Salesforce (e.g. interests) so it can be tracked",
 	},
 	"account-profile/Donor relations contact": {
 		mvp: false,
@@ -204,7 +204,7 @@ export const scope: Record<string, ScopeEntry> = {
 	},
 	"sign-up/Verify email": {
 		mvp: true,
-		note: "Code assumed, link as fallback. AC4 mentions links",
+		note: "Verification link, as in Jira AC4",
 	},
 	"sign-up/Resend limit": {
 		mvp: true,

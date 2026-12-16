@@ -32,7 +32,6 @@ const EMAILS: Email[] = [
 		when: "email.new.when",
 		subject: "email.new.subject",
 		body: ["email.new.body1", "email.new.body2"],
-		code: true,
 		primary: "email.new.primary",
 		note: "email.new.note",
 	},

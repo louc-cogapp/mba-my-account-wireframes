@@ -9,6 +9,8 @@ interface Item {
 	refs?: string;
 	/** Confirmed by MBA. */
 	confirmed?: string;
+	/** Short label, e.g. "Tradeoff". */
+	tag?: string;
 }
 
 /** Content for this page. Sources: Jira stories PDF, Mem/Dev requirements
@@ -30,12 +32,93 @@ const decisions: Item[] = [
 		title: "Orders holds every purchase",
 		detail:
 			"One Orders section: upcoming visits with tickets first, then a single purchase history of tickets, membership payments and gifts, filtered by type. There is no separate Visits section.",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
 	},
 	{
-		title: "Members can't change their own email",
+		title: "Members request email changes",
 		detail:
-			"Email is read-only, with a 'Request a change' message to Membership. Phone and address can be edited directly.",
-		refs: "R-11A, R-11B",
+			"Email is read-only in Profile, with a 'Request a change' message to Membership. Phone and address can be edited directly. This replaces the self-service email change in the Jira profile story (AC4-5) and the journey flowchart.",
+		refs: "R-11B",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
+	},
+	{
+		title: "Auth0 sends the activation email",
+		detail:
+			"Auth0 is the source of truth for authentication (logins, verification, sign-in). It only holds the email address and name. Everything else about the person lives in Salesforce.",
+		refs: "Draft membership flow",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
+	},
+	{
+		title: "Ticketure is the source of truth for its own data",
+		detail:
+			"Under the current agreed plan, Ticketure owns all the data it holds, such as orders, tickets and payments. My Account shows it, but doesn't keep its own copy. To be confirmed: whether Ticketure will hold the Salesforce contact ID.",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
+	},
+	{
+		title: "Sign-up and sign-in use Auth0 Universal Login",
+		detail:
+			"The sign-up and sign-in wireframes show the content and states. The final layout is limited by what Universal Login can be styled to do.",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
+	},
+	{
+		title:
+			"Members whose account was created for them sign in with a one-time code",
+		detail:
+			"No set-password invite. They enter their email, get a one-time code (OTP) and are in. See Sign in > One-time code and blueprint journey 6B.",
+		refs: "Draft membership flow, AC2",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
+	},
+	{
+		title: "The cart is saved across sign-in",
+		detail:
+			"MBA is building a custom commerce integration with the cart hosted on the Aquarium website, so signing up or in mid-checkout keeps the cart.",
+		refs: "R-04, Account creation story AC1",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
+	},
+	{
+		title: "Donors can attend all member events",
+		detail:
+			"Non-member donors, including Leadership Council, are eligible for every member event as well as donor events.",
+		refs: "R-25",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
+	},
+	{
+		title: "Codes for all pass types",
+		detail:
+			"Member guest passes, donor comps, board and volunteer complimentary tickets are all codes. With the custom commerce integration, several codes can be used in one order.",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
+	},
+	{
+		title: "Email verification uses a link",
+		detail:
+			"Following the Jira account creation story, sign-up sends a verification link, not a code. Tradeoff: a link opened mid-checkout on a phone can land in the email app's browser. The saved cart on the website reduces the risk.",
+		refs: "Account creation story AC4",
+		tag: "Tradeoff",
+	},
+	{
+		title: "Saved card management is MVP",
+		detail:
+			"Following the Jira billing story. 'Saved card management' means: see saved cards (brand, last 4 digits and expiry only), set a default card, remove a card, add a card from My Account or save one at checkout, and see expired cards marked so they can't be used. Card numbers are never stored in Salesforce or the website. Tradeoff: R-23 had this as a fast follower.",
+		refs: "Billing story, R-12, R-23",
+		tag: "Tradeoff",
+	},
+	{
+		title: "Order history: 12 months at launch",
+		detail:
+			"MVP shows 12 months, as in Jira. Up to 2 years (R-08, for tax receipts) is the ideal future state.",
+		refs: "Order history story, R-08",
+		tag: "Tradeoff",
+	},
+	{
+		title: "Address and phone are optional at sign-up",
+		detail:
+			"The aim is to keep them optional so sign-up stays short, unless Salesforce matching turns out to need them.",
+		refs: "Account creation story",
+	},
+	{
+		title: "My account theme maps to Salesforce",
+		detail:
+			"A new idea, not MVP: a crossover of animals, ecosystems and exhibits (four to start). The theme someone picks should map to Salesforce somehow, for example as an interest, so it can be tracked for people who set it.",
 	},
 	{
 		title: "Upgrade and renew link out",
@@ -46,7 +129,7 @@ const decisions: Item[] = [
 	{
 		title: "Upsell rules",
 		detail:
-			"Non-members see the case for membership. Members see a nudge to the next tier up. Ocean Advocate members see a nudge to give. Donors at Leadership Council level and above see no upsell.",
+			"Logged-in non-members get a light touch: one line on Overview and a calm Membership tab. Members see a nudge to the next tier up. Ocean Advocate members see a nudge to give. Donors, board members and volunteers see no upsell.",
 	},
 	{
 		title: "Fast followers are shown, marked post-MVP",
@@ -57,40 +140,10 @@ const decisions: Item[] = [
 
 const inconsistencies: Item[] = [
 	{
-		title: "Verification: link or code",
-		detail:
-			"AC4 talks about 'requests for links'. The wireframes use a 6-digit code with the link as a fallback, because a link opened mid-checkout on a phone often lands in the email app's browser and loses the cart.",
-		refs: "Account creation story AC4",
-	},
-	{
-		title: "Email changes: self-service or approved?",
-		detail:
-			"The Jira profile story lets guests change email with a verification link and no staff review. R-11B says email changes need Membership approval. The journey flowchart shows self-service (Auth0 > Salesforce > Ticketure). Wireframes assume approval via a message.",
-		refs: "Profile story AC4-5, R-11B, journey flowchart",
-	},
-	{
-		title: "Which system sends the activation email",
-		detail:
-			"The journey flowchart says 'Salesforce/Craft? sends activation email'. The draft membership flow has Auth0 sending a set-password email.",
-		refs: "Journey flowchart, draft membership flow",
-	},
-	{
 		title: "Households and more than one membership",
 		detail:
 			"R-03 needs every adult in a household to log in and see the same information. R-02 needs more than one membership per account, but Ticketure supports one active membership. The Jira profile story leaves editing other household members out of scope, while R-11A lets members add children.",
 		refs: "R-02, R-03, R-11A, Profile story",
-	},
-	{
-		title: "Saved cards: MVP or fast follower",
-		detail:
-			"The Jira billing story is a full MVP story. R-23 calls saved card management an immediate critical fast follower. R-12 (auto-renew and recurring payment cards) is Required for Go Live on one tab and a possible fast follower on the '1027' tab.",
-		refs: "Billing story, R-12, R-23",
-	},
-	{
-		title: "How far back order history goes",
-		detail:
-			"Jira says 12 months for MVP. R-08 says up to 2 years for tax purposes.",
-		refs: "Order history story, R-08",
 	},
 	{
 		title: "Phase labels vs MVP column",
@@ -98,37 +151,9 @@ const inconsistencies: Item[] = [
 			"R-05 (entitlement countdown) and R-29 (staff-built RSVP forms) are in later phases but marked 'Must-have for MVP'.",
 		refs: "R-05, R-29",
 	},
-	{
-		title: "Guest cards, guest passes or redemption codes",
-		detail:
-			"The Become a member page says 'transferable guest cards'. Jira says 'redemption codes' and 'guest passes'. One label is needed for members.",
-		refs: "Redemption code story, Become a member page",
-	},
 ];
 
 const questions: Item[] = [
-	{
-		title: "Custom sign-up forms or Auth0's hosted page?",
-		detail:
-			"The wireframes assume custom forms on the site. Auth0 Universal Login limits layout, the mid-checkout return and the order-confirmation version.",
-	},
-	{
-		title: "Does Salesforce need address and phone at sign-up?",
-		detail:
-			"The story lists them as sign-up fields. The wireframes make them optional to keep sign-up short. Confirm whether Salesforce matching needs them.",
-		refs: "Account creation story",
-	},
-	{
-		title: "Members whose account was created for them",
-		detail:
-			"If a member who never set a password tries to sign up, the wireframes send a 'Set my password' email rather than 'You already have an account'.",
-		refs: "Draft membership flow, AC2",
-	},
-	{
-		title: "Can Ticketure keep the cart across sign-in?",
-		detail:
-			"Sign-up and sign-in mid-checkout assume the cart survives and people return to it (AC1, R-04).",
-	},
 	{
 		title: "Reservations vs RSVPs",
 		detail:
@@ -137,22 +162,18 @@ const questions: Item[] = [
 	{
 		title: "What can a secondary cardholder manage?",
 		detail:
-			"Wireframes assume the secondary cardholder sees everything but can't change auto-renew or payment details.",
+			"Jira's membership card story treats primary and secondary cardholders the same: both see the membership summary, household, benefits, renew or upgrade actions, and a card each. Jira doesn't say who controls auto-renew or payment. Editing other household members is out of scope for everyone. Wireframes assume the secondary cardholder sees everything but can't change auto-renew or payment details.",
+		refs: "Membership card story, Profile story",
 	},
 	{
-		title: "Can non-member donors attend member events?",
+		title: "Can a member whose membership sits under another email connect it?",
 		detail:
-			"Wireframes assume Leadership Council donors are eligible for all member and donor events (R-25).",
-	},
-	{
-		title: "Linking an existing membership",
-		detail:
-			"How does a member whose membership sits under another email connect it to their login?",
+			"For example, a membership bought under a work email. Unknown how this would work. A nice to have, not MVP.",
 	},
 	{
 		title: "Logging in before Salesforce has the record",
 		detail:
-			"The draft membership flow shows a holding message when the Salesforce record doesn't exist yet. That state needs copy and a design.",
+			"The draft membership flow shows a holding message when the Salesforce record doesn't exist yet. That state needs copy and a design. Orders and payments come from Ticketure, the source of truth for its own data. To be confirmed: whether Ticketure will hold the Salesforce contact ID.",
 		refs: "Draft membership flow",
 	},
 	{
@@ -162,19 +183,14 @@ const questions: Item[] = [
 		refs: "R-04",
 	},
 	{
-		title: "Passwords or one-time codes",
+		title: "Passwords or one-time codes for everyone",
 		detail:
-			"If MBA chooses one-time email codes, there are no passwords: sign-up, password reset and the set-password invite go away, and existing members are given logins just in time on first sign-in. See Sign in > One-time code and blueprint journey 6B.",
+			"Members whose account was created for them will use a one-time code. If MBA chooses codes for everyone, there are no passwords: sign-up, password reset and the set-password emails go away. See Sign in > One-time code and blueprint journey 6B.",
 	},
 	{
-		title: "My account theme list",
+		title: "Board allowance details",
 		detail:
-			"Four themes for now (Into the Deep, Jellies, Kelp Forest, Sea otters). Confirm whether the list comes from the CMS taxonomy. Visual changes per theme are for the design phase.",
-	},
-	{
-		title: "Board and volunteer ticket allowances",
-		detail:
-			"Volunteer allowances come from the Ticketing requirements (Alumni 12, Limited 18, Regular 36, VAP 6, resetting each January; Teen Conservation Leaders by program dates). Board members get 36. Still to confirm: whether the board allowance also resets each January, whether unused tickets roll over, whether volunteers see member events, and how booking for a group works: each code covers one ticket, so can several codes go into one Ticketure order, can people share several at once, or could logged-in board members and volunteers book against their allowance at checkout without codes?",
+			"Board members get 36 complimentary tickets a year. Still to confirm: whether the board allowance resets each January like volunteers', whether unused tickets roll over, and whether volunteers see member events.",
 		refs: "R-24, Ticketing PDF",
 	},
 ];
@@ -191,6 +207,13 @@ function List({ items }: { items: Item[] }) {
 					<p className="mt-2 font-mono text-meta leading-[1.6] text-gray-700">
 						{item.detail}
 					</p>
+					{item.tag && (
+						<p className="mt-2">
+							<span className="border border-gray-400 bg-gray-100 px-1.5 py-0.5 font-mono text-label uppercase tracking-[0.08em]">
+								{item.tag}
+							</span>
+						</p>
+					)}
 					{item.confirmed && (
 						<p className="mt-2 font-mono text-meta font-medium">
 							&#10003; {item.confirmed}

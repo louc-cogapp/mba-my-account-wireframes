@@ -31,7 +31,7 @@ export const tiers: Record<TierKey, Tier> = {
 		summary: [
 			"Two designated adults",
 			"Your children or grandchildren (ages 5-21)",
-			"Two transferable guest cards",
+			"Two guest pass codes",
 			"Invitations to special exhibit previews and exclusive donor events",
 			"Complimentary passes for a behind-the-scenes tour",
 		],
@@ -43,7 +43,7 @@ export const tiers: Record<TierKey, Tier> = {
 		summary: [
 			"Two designated adults",
 			"Your children or grandchildren (ages 5-21)",
-			"No transferable guest cards",
+			"No guest pass codes",
 		],
 		upgradeTo: "ocean-advocate",
 	},
@@ -54,7 +54,7 @@ export const tiers: Record<TierKey, Tier> = {
 		summary: [
 			"One designated adult",
 			"No children or grandchildren included",
-			"No transferable guest cards",
+			"No guest pass codes",
 		],
 		upgradeTo: "family",
 	},
@@ -65,7 +65,7 @@ export const tiers: Record<TierKey, Tier> = {
 		summary: [
 			"One designated adult (age 70+), or two adults 70+ for $190",
 			"No children or grandchildren included",
-			"No transferable guest cards",
+			"No guest pass codes",
 		],
 		upgradeTo: "family",
 	},
@@ -76,7 +76,7 @@ export const tiers: Record<TierKey, Tier> = {
 		summary: [
 			"One designated college student with valid ID",
 			"No children or grandchildren included",
-			"No transferable guest cards",
+			"No guest pass codes",
 		],
 		upgradeTo: "individual",
 	},
@@ -706,7 +706,7 @@ export const personas: Persona[] = [
 			codes: [
 				{
 					code: "A-GN5WCFGV25",
-					label: "Transferable guest card: 1 general admission",
+					label: "Guest pass: 1 general admission",
 					status: "available",
 					expires: "Apr 30, 2027",
 				},
@@ -724,7 +724,7 @@ export const personas: Persona[] = [
 				},
 				{
 					code: "A-K7P2QX81",
-					label: "Transferable guest card: 1 general admission",
+					label: "Guest pass: 1 general admission",
 					status: "redeemed",
 					expires: "Apr 30, 2027",
 					redeemedOn: "Aug 14, 2026",
@@ -759,7 +759,7 @@ export const personas: Persona[] = [
 				past: false,
 				lines: [
 					{ label: "Member admission (adult)", qty: 2, price: 0 },
-					{ label: "Guest card admission", qty: 1, price: 0 },
+					{ label: "Guest pass admission", qty: 1, price: 0 },
 				],
 				paidWith: "No payment",
 			},

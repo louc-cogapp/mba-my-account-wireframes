@@ -110,7 +110,7 @@ export const pages: WireframePage[] = [
 	},
 	{
 		id: "open-questions",
-		title: "Assumptions and open questions",
+		title: "Assumptions, decisions and open questions",
 		description:
 			"Decisions taken for these wireframes, and inconsistencies between the requirements sources",
 		status: "wip",

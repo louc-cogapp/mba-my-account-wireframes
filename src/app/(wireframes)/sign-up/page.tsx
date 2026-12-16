@@ -5,7 +5,6 @@ import { Suspense } from "react";
 import {
 	Alert,
 	AuthHeading,
-	CodeField,
 	Honeypot,
 	LoggedOutShell,
 	OrDivider,
@@ -302,9 +301,11 @@ function CheckEmail({
 					go("done");
 				}}
 			>
-				<CodeField error={wrong ? t("signUp.check.wrong") : undefined} />
+				{wrong && <Alert>{t("signUp.check.wrong")}</Alert>}
 				<div>
-					<Button type="submit">{t("signUp.check.verify")}</Button>
+					<Button type="submit" variant="secondary">
+						{t("signUp.check.verify")}
+					</Button>
 				</div>
 			</form>
 			<p className="mt-4 font-mono text-meta text-gray-600">
