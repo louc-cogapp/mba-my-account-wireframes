@@ -588,6 +588,11 @@ function AffiliateView({ persona }: { persona: Persona }) {
 				<Box className="mb-8">
 					<dl>
 						<Row label={k("level")}>{persona.donorLevel}</Row>
+						{persona.volunteerType && (
+							<Row label={t("account.volunteer.type")}>
+								{persona.volunteerType}
+							</Row>
+						)}
 						{persona.volunteerSince && (
 							<Row label={t("account.volunteer.since")}>
 								{persona.volunteerSince}
@@ -597,6 +602,11 @@ function AffiliateView({ persona }: { persona: Persona }) {
 							<Row label={k("allowance")}>
 								{left} {t("account.affiliate.of")} {persona.compAllowance}{" "}
 								{t("account.affiliate.left")}
+								{persona.compResets && (
+									<span className="mt-1 block font-mono text-meta text-gray-500">
+										{t("account.affiliate.resets")} {persona.compResets}
+									</span>
+								)}
 							</Row>
 						)}
 						<Row label={k("contact")}>{persona.donorContact?.name}</Row>

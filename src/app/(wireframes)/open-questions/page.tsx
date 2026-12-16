@@ -170,9 +170,9 @@ const questions: Item[] = [
 			"Four themes for now (Into the Deep, Jellies, Kelp Forest, Sea otters). Confirm whether the list comes from the CMS taxonomy. Visual changes per theme are for the design phase.",
 	},
 	{
-		title: "Board and volunteer comp allowances",
+		title: "Board comp allowance and volunteer access",
 		detail:
-			"The Ticketing requirements don't say how many complimentary admissions board members or guest passes volunteers get, whether they renew yearly or roll over, or whether volunteers see member events. The wireframes use 4 and 2 as placeholders.",
+			"Volunteer allowances come from the Ticketing requirements (Alumni 12, Limited 18, Regular 36, VAP 6, resetting each January; Teen Conservation Leaders by program dates). Still to confirm: the board allowance (4 is a placeholder), whether unused tickets roll over, and whether volunteers see member events.",
 		refs: "R-24, Ticketing PDF",
 	},
 ];

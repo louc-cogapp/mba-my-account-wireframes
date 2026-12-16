@@ -322,6 +322,20 @@ export type PersonaKey =
 	| "board"
 	| "volunteer";
 
+/**
+ * Volunteer types and their yearly complimentary tickets, from the
+ * Ticketing requirements (Purchase terms and conditions). Allowances reset
+ * each January. Teen Conservation Leaders: based on program dates.
+ */
+export type VolunteerType = "Alumni" | "Limited" | "Regular" | "VAP" | "TCL";
+export const volunteerAllowance: Record<VolunteerType, number | null> = {
+	Alumni: 12,
+	Limited: 18,
+	Regular: 36,
+	VAP: 6,
+	TCL: null,
+};
+
 /** Non-member groups with their own benefits (R-24). */
 export type Affiliation = "donor" | "board" | "volunteer";
 
@@ -346,6 +360,10 @@ export interface Persona {
 	compAllowance?: number;
 	/** Show the ocean effects slider on Overview (test persona only). */
 	showEffects?: boolean;
+	/** When the comp allowance resets (volunteers: each January). */
+	compResets?: string;
+	/** Volunteer type, which sets the yearly ticket allowance. */
+	volunteerType?: VolunteerType;
 	/** Year the volunteer started. */
 	volunteerSince?: string;
 	visits: Visit[];
@@ -906,20 +924,47 @@ export const personas: Persona[] = [
 			email: "spatel@mbayaq.org",
 			phone: "(831) 555-0110",
 		},
-		compAllowance: 2,
+		compAllowance: 6,
+		compResets: "Jan 1, 2027",
+		volunteerType: "VAP",
 		compCodes: [
 			{
-				code: "V-GST55018",
-				label: "Guest pass: 1 general admission",
+				code: "V-TKT55023",
+				label: "Complimentary ticket: 1 general admission",
 				status: "available",
-				expires: "Dec 31, 2027",
+				expires: "Dec 31, 2026",
 			},
 			{
-				code: "V-GST55017",
-				label: "Guest pass: 1 general admission",
+				code: "V-TKT55022",
+				label: "Complimentary ticket: 1 general admission",
+				status: "available",
+				expires: "Dec 31, 2026",
+			},
+			{
+				code: "V-TKT55021",
+				label: "Complimentary ticket: 1 general admission",
+				status: "available",
+				expires: "Dec 31, 2026",
+			},
+			{
+				code: "V-TKT55020",
+				label: "Complimentary ticket: 1 general admission",
+				status: "available",
+				expires: "Dec 31, 2026",
+			},
+			{
+				code: "V-TKT55019",
+				label: "Complimentary ticket: 1 general admission",
 				status: "redeemed",
-				expires: "Dec 31, 2027",
+				expires: "Dec 31, 2026",
 				redeemedOn: "Oct 3, 2026",
+			},
+			{
+				code: "V-TKT55018",
+				label: "Complimentary ticket: 1 general admission",
+				status: "redeemed",
+				expires: "Dec 31, 2026",
+				redeemedOn: "Jul 18, 2026",
 			},
 		],
 		visits: [],
