@@ -49,6 +49,13 @@ const decisions: Item[] = [
 		confirmed: "Confirmed by MBA, 16 Dec 2026",
 	},
 	{
+		title: "Sign-up matches existing contacts first",
+		detail:
+			"Auth0, Salesforce and Ticketure look for a matching contact. If one is found, the new login is matched to it, so past orders appear. If not, a new contact is created. This settles the difference between the integrations plan (always create a new contact) and the Jira story (match an existing record).",
+		refs: "Account creation story AC2, integrations plan",
+		confirmed: "Confirmed by MBA, 16 Dec 2026",
+	},
+	{
 		title: "Ticketure is the source of truth for its own data",
 		detail:
 			"Under the current agreed plan, Ticketure owns all the data it holds, such as orders, tickets and payments. My Account shows it, but doesn't keep its own copy. To be confirmed: whether Ticketure will hold the Salesforce contact ID.",

@@ -548,7 +548,7 @@
 	"email.new.body1": "Thanks for creating an account. Verify your email to finish setting up.",
 	"email.new.body2": "The button works for 30 minutes.",
 	"email.new.primary": "Verify my email",
-	"email.new.note": "Includes guests who bought before without an account: the new login connects to their existing Salesforce record, so past orders appear.",
+	"email.new.note": "Includes guests who bought before without an account: Auth0, Salesforce and Ticketure look for a matching contact and use it if found, so past orders appear. If there's no match, a new contact is created (confirmed).",
 	"email.exists.when": "Email already has an account",
 	"email.exists.subject": "You already have an Aquarium account",
 	"email.exists.body1": "Someone tried to create an account with this email address, but you already have one.",
