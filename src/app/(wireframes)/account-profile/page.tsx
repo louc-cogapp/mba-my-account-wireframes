@@ -388,45 +388,52 @@ function Preferences({ persona }: { persona: Persona }) {
 	);
 }
 
-function Favourite() {
+function Theme() {
 	const [fav, setFav] = useFavourite();
 	return (
-		<WireframeSection label="Favourite exhibit" className="mb-12">
-			<SectionHeading id="favourite">{t("account.fav.heading")}</SectionHeading>
-			<p className="mb-4 max-w-prose font-mono text-meta text-gray-600">
-				{t("account.fav.intro")}
+		<WireframeSection label="My account theme" className="mb-12">
+			<SectionHeading id="theme">{t("account.theme.heading")}</SectionHeading>
+			<p className="max-w-prose font-mono text-body leading-[1.7] text-gray-600">
+				{t("account.theme.intro")}
+			</p>
+			<p className="mb-5 max-w-prose font-mono text-meta text-gray-500">
+				{t("account.theme.hint")}
 			</p>
 			<fieldset>
-				<legend className="sr-only">{t("account.fav.heading")}</legend>
+				<legend className="sr-only">{t("account.theme.heading")}</legend>
 				<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 					{exhibits.map((e) => {
 						const selected = fav === e.key;
 						return (
 							<label
 								key={e.key}
-								className={`flex cursor-pointer flex-col border ${selected ? "border-2 border-gray-800" : "border-gray-300 hover:border-gray-500"}`}
+								className={`relative block cursor-pointer outline-offset-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gray-900 ${selected ? "border-4 border-gray-900" : "border border-gray-300 p-[3px] hover:border-gray-500"}`}
 							>
 								<input
 									type="radio"
-									name="favourite"
+									name="theme"
 									value={e.key}
 									checked={selected}
 									onChange={() => setFav(e.key)}
 									className="sr-only"
 								/>
-								<ImagePlaceholder aspect="4/3" label={`[${e.name}]`} />
-								<span className="flex items-center justify-between gap-2 px-3 py-2 font-mono text-meta">
-									{e.name}
-									{selected && <span aria-hidden="true">&#10003;</span>}
+								<ImagePlaceholder aspect="3/4" label={`[${e.name}]`} />
+								<span className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 border-t border-gray-300 bg-white px-3 py-2">
+									{selected && (
+										<span className="font-mono text-label uppercase tracking-[0.08em] text-gray-500">
+											{t("account.theme.selected")}
+										</span>
+									)}
+									<span className="font-mono text-meta font-semibold">
+										{e.name}
+									</span>
 								</span>
 							</label>
 						);
 					})}
 				</div>
 			</fieldset>
-			<p className="mt-3 font-mono text-meta text-gray-500">
-				{t("account.fav.hint")}
-			</p>
+			<ReviewNote>{t("account.theme.note")}</ReviewNote>
 		</WireframeSection>
 	);
 }
@@ -455,7 +462,7 @@ function ProfileContent() {
 		{ label: t("account.profile.passwordHeading"), id: "password" },
 		{ label: t("account.payment.heading"), id: "payment" },
 		{ label: t("account.prefs.heading"), id: "preferences" },
-		{ label: t("account.fav.heading"), id: "favourite" },
+		{ label: t("account.theme.heading"), id: "theme" },
 		...(persona.donorContact
 			? [{ label: t("account.donorContact.heading"), id: "contact" }]
 			: []),
@@ -474,7 +481,7 @@ function ProfileContent() {
 				<Password />
 				<Payment persona={persona} />
 				<Preferences key={`p-${persona.key}`} persona={persona} />
-				<Favourite />
+				<Theme />
 				<DonorContact persona={persona} />
 			</AccountShell>
 		</ScopePage>

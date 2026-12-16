@@ -107,15 +107,12 @@ export interface Exhibit {
 	cam?: string;
 }
 
+/** The four My account themes (matches the client's theme screenshot). */
 export const exhibits: Exhibit[] = [
-	{ key: "kelp-forest", name: "Kelp Forest", cam: "Kelp Forest Cam" },
-	{ key: "open-sea", name: "Open Sea", cam: "Open Sea Cam" },
-	{ key: "sea-otters", name: "Sea Otters", cam: "Sea Otter Cam" },
-	{ key: "jellies", name: "Jellies", cam: "Jelly Cam" },
 	{ key: "into-the-deep", name: "Into the Deep" },
-	{ key: "rocky-shore", name: "Rocky Shore" },
-	{ key: "monterey-bay-habitats", name: "Monterey Bay Habitats" },
-	{ key: "splash-zone", name: "Splash Zone" },
+	{ key: "jellies", name: "Jellies", cam: "Jelly Cam" },
+	{ key: "kelp-forest", name: "Kelp Forest", cam: "Kelp Forest Cam" },
+	{ key: "sea-otters", name: "Sea otters", cam: "Sea Otter Cam" },
 ];
 
 // ── Events (from the Member & donor events listing) ─────────────────
@@ -316,11 +313,17 @@ export interface Membership {
 export type PersonaKey =
 	| "non-member"
 	| "individual-renewal"
+	| "individual-effects"
 	| "family-primary"
 	| "family-secondary"
 	| "ocean-advocate"
 	| "lapsed"
-	| "donor";
+	| "donor"
+	| "board"
+	| "volunteer";
+
+/** Non-member groups with their own benefits (R-24). */
+export type Affiliation = "donor" | "board" | "volunteer";
 
 export interface Persona {
 	key: PersonaKey;
@@ -332,9 +335,19 @@ export interface Persona {
 	address: string[];
 	greeting: string;
 	membership?: Membership;
+	/** Set for non-member donors, board members and volunteers. */
+	affiliation?: Affiliation;
+	/** Donor level, board role or volunteer role, shown on Membership. */
 	donorLevel?: string;
 	donorContact?: { name: string; email: string; phone: string };
-	donorCodes?: RedemptionCode[];
+	/** Complimentary admissions or guest passes for affiliates. */
+	compCodes?: RedemptionCode[];
+	/** Allowance for the year, e.g. 4 complimentary admissions (placeholder). */
+	compAllowance?: number;
+	/** Show the ocean effects slider on Overview (test persona only). */
+	showEffects?: boolean;
+	/** Year the volunteer started. */
+	volunteerSince?: string;
 	visits: Visit[];
 	reservations: { eventId: string; tickets: number }[];
 	attended: string[];
@@ -459,8 +472,8 @@ export const personas: Persona[] = [
 				purchasedOn: "Dec 10, 2026",
 				past: false,
 				lines: [
-					{ label: "Adult", qty: 2, price: 64.95 },
-					{ label: "Youth", qty: 2, price: 44.95 },
+					{ label: "Adult", qty: 2, price: 65 },
+					{ label: "Youth", qty: 2, price: 50 },
 				],
 				paidWith: "Visa ending 1881",
 			},
@@ -471,8 +484,8 @@ export const personas: Persona[] = [
 				purchasedOn: "Aug 1, 2026",
 				past: true,
 				lines: [
-					{ label: "Adult", qty: 2, price: 64.95, redeemed: "Aug 13" },
-					{ label: "Youth", qty: 2, price: 44.95, redeemed: "Aug 13" },
+					{ label: "Adult", qty: 2, price: 65, redeemed: "Aug 13" },
+					{ label: "Youth", qty: 2, price: 50, redeemed: "Aug 13" },
 				],
 				addOns: [{ label: "Underwater Explorers (3 p.m.)", qty: 1, price: 50 }],
 				paidWith: "Visa ending 1881",
@@ -483,7 +496,7 @@ export const personas: Persona[] = [
 				time: "10 a.m. - 5 p.m.",
 				purchasedOn: "Apr 3, 2026",
 				past: true,
-				lines: [{ label: "Adult", qty: 2, price: 64.95, redeemed: "Apr 12" }],
+				lines: [{ label: "Adult", qty: 2, price: 65, redeemed: "Apr 12" }],
 				paidWith: "Visa ending 1881",
 			},
 		],
@@ -553,6 +566,45 @@ export const personas: Persona[] = [
 		favouriteExhibit: "jellies",
 	},
 	{
+		key: "individual-effects",
+		label: "Individual member, show slider",
+		firstName: "Sofia",
+		lastName: "Martin",
+		email: "sofia.martin@example.com",
+		phone: "(831) 555-0133",
+		address: ["5 Wave St", "Monterey, CA 93940"],
+		greeting:
+			"Thanks for being a member, Sofia. Your support helps protect the ocean.",
+		showEffects: true,
+		membership: {
+			tier: "individual",
+			status: "active",
+			memberNumber: "M-3402-1186",
+			memberSince: "2023",
+			validUntil: "Jun 30, 2027",
+			autoRenew: true,
+			role: "primary",
+			household: [{ name: "Sofia Martin", role: "Primary cardholder" }],
+			codes: [],
+			history: [
+				{
+					date: "Jun 30, 2026",
+					description: "Individual membership renewal",
+					amount: 125,
+				},
+			],
+			eventTicketsUsed: 0,
+		},
+		visits: [],
+		reservations: [],
+		attended: [],
+		donations: [],
+		cards: [
+			{ brand: "Visa", last4: "3311", expires: "04/29", isDefault: true },
+		],
+		favouriteExhibit: "kelp-forest",
+	},
+	{
 		key: "family-primary",
 		label: "Family member, primary cardholder",
 		firstName: "Maria",
@@ -587,7 +639,7 @@ export const personas: Persona[] = [
 		attended: ["halloween-2026", "holiday-2026"],
 		donations: [],
 		cards: [],
-		favouriteExhibit: "open-sea",
+		favouriteExhibit: "jellies",
 	},
 	{
 		key: "ocean-advocate",
@@ -721,7 +773,7 @@ export const personas: Persona[] = [
 		attended: ["aug-night-2026"],
 		donations: [],
 		cards: [{ brand: "Visa", last4: "6620", expires: "09/26", expired: true }],
-		favouriteExhibit: "rocky-shore",
+		favouriteExhibit: "kelp-forest",
 	},
 	{
 		key: "donor",
@@ -732,13 +784,14 @@ export const personas: Persona[] = [
 		phone: "(415) 555-0160",
 		address: ["300 Pacific Ave", "San Francisco, CA 94111"],
 		greeting: "Thank you, Eleanor. Your generosity powers our mission.",
+		affiliation: "donor",
 		donorLevel: "Leadership Council",
 		donorContact: {
 			name: "Jordan Ellis, Donor Relations",
 			email: "jellis@mbayaq.org",
 			phone: "(831) 555-0100",
 		},
-		donorCodes: [
+		compCodes: [
 			{
 				code: "D-CMP44821",
 				label: "Complimentary one-day admission",
@@ -776,7 +829,105 @@ export const personas: Persona[] = [
 		cards: [
 			{ brand: "Visa", last4: "0057", expires: "05/29", isDefault: true },
 		],
-		favouriteExhibit: "monterey-bay-habitats",
+		favouriteExhibit: "into-the-deep",
+	},
+	{
+		key: "board",
+		label: "Board member",
+		firstName: "Richard",
+		lastName: "Okafor",
+		email: "richard.okafor@example.com",
+		phone: "(650) 555-0191",
+		address: ["22 Cypress Way", "Pebble Beach, CA 93953"],
+		greeting:
+			"Thank you for your leadership, Richard. Your guidance helps the Aquarium inspire ocean conservation.",
+		affiliation: "board",
+		donorLevel: "Board of Trustees",
+		donorContact: {
+			name: "Morgan Reyes, Board Relations",
+			email: "mreyes@mbayaq.org",
+			phone: "(831) 555-0102",
+		},
+		compAllowance: 4,
+		compCodes: [
+			{
+				code: "B-CMP10231",
+				label: "Complimentary admission",
+				status: "available",
+				expires: "Dec 31, 2027",
+			},
+			{
+				code: "B-CMP10232",
+				label: "Complimentary admission",
+				status: "available",
+				expires: "Dec 31, 2027",
+			},
+			{
+				code: "B-CMP10230",
+				label: "Complimentary admission",
+				status: "redeemed",
+				expires: "Dec 31, 2027",
+				redeemedOn: "Nov 14, 2026",
+			},
+			{
+				code: "B-CMP10229",
+				label: "Complimentary admission",
+				status: "redeemed",
+				expires: "Dec 31, 2027",
+				redeemedOn: "Nov 14, 2026",
+			},
+		],
+		visits: [],
+		reservations: [{ eventId: "packards-evening", tickets: 2 }],
+		attended: ["holiday-2026"],
+		donations: [
+			{ date: "Oct 1, 2026", description: "Board annual gift", amount: 10000 },
+		],
+		cards: [
+			{ brand: "Amex", last4: "1009", expires: "08/28", isDefault: true },
+		],
+		favouriteExhibit: "jellies",
+	},
+	{
+		key: "volunteer",
+		label: "Volunteer",
+		firstName: "Grace",
+		lastName: "Nguyen",
+		email: "grace.nguyen@example.com",
+		phone: "(831) 555-0158",
+		address: ["310 Lighthouse Ave", "Monterey, CA 93940"],
+		greeting:
+			"Thanks for all you do, Grace. Your time and energy bring the ocean to life for our visitors.",
+		affiliation: "volunteer",
+		donorLevel: "Exhibit guide",
+		volunteerSince: "2022",
+		donorContact: {
+			name: "Sam Patel, Volunteer Engagement",
+			email: "spatel@mbayaq.org",
+			phone: "(831) 555-0110",
+		},
+		compAllowance: 2,
+		compCodes: [
+			{
+				code: "V-GST55018",
+				label: "Guest pass: 1 general admission",
+				status: "available",
+				expires: "Dec 31, 2027",
+			},
+			{
+				code: "V-GST55017",
+				label: "Guest pass: 1 general admission",
+				status: "redeemed",
+				expires: "Dec 31, 2027",
+				redeemedOn: "Oct 3, 2026",
+			},
+		],
+		visits: [],
+		reservations: [],
+		attended: [],
+		donations: [],
+		cards: [],
+		favouriteExhibit: "sea-otters",
 	},
 ];
 
@@ -814,8 +965,9 @@ export type EventAccess = "reserved" | "eligible" | "upgrade" | "join";
 export function eventAccess(p: Persona, e: AquariumEvent): EventAccess {
 	if (p.reservations.some((r) => r.eventId === e.id)) return "reserved";
 	const member = isMember(p);
+	const donorOrBoard = p.affiliation === "donor" || p.affiliation === "board";
 	if (e.kind === "donor") {
-		if (p.donorLevel) return "eligible";
+		if (donorOrBoard) return "eligible";
 		if (
 			p.membership?.tier === "ocean-advocate" &&
 			member &&
@@ -824,6 +976,6 @@ export function eventAccess(p: Persona, e: AquariumEvent): EventAccess {
 			return "eligible";
 		return "upgrade";
 	}
-	if (member || p.donorLevel) return "eligible";
+	if (member || donorOrBoard) return "eligible";
 	return "join";
 }

@@ -71,7 +71,7 @@ export const pages: WireframePage[] = [
 		id: "account-profile",
 		title: "My Account: Profile",
 		description:
-			"Personal details, password, billing and saved cards, contact preferences, favourite exhibit",
+			"Personal details, password, billing and saved cards, contact preferences, My account theme",
 		status: "wip",
 	},
 	{

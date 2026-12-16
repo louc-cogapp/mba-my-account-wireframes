@@ -572,30 +572,61 @@ function JoinView({ persona }: { persona: Persona }) {
 
 // ── Non-member donor view ────────────────────────────────────────────
 
-function DonorView({ persona }: { persona: Persona }) {
+function AffiliateView({ persona }: { persona: Persona }) {
 	const href = useAccountHref();
+	const kind = persona.affiliation ?? "donor";
+	const k = (key: string) => t(`account.${kind}.${key}`);
+	const codes = persona.compCodes ?? [];
+	const left = codes.filter((c) => c.status === "available").length;
 	return (
 		<>
-			<PageHeader
-				title={t("account.donor.title")}
-				intro={t("account.donor.intro")}
-			/>
-			<WireframeSection label="Donor benefits" className="mb-10">
+			<PageHeader title={k("title")} intro={k("intro")} />
+			<WireframeSection
+				label={kind === "donor" ? "Donor benefits" : "Affiliate benefits"}
+				className="mb-10"
+			>
 				<Box className="mb-8">
 					<dl>
-						<Row label={t("account.donor.level")}>{persona.donorLevel}</Row>
-						<Row label={t("account.donor.contact")}>
-							{persona.donorContact?.name}
-						</Row>
+						<Row label={k("level")}>{persona.donorLevel}</Row>
+						{persona.volunteerSince && (
+							<Row label={t("account.volunteer.since")}>
+								{persona.volunteerSince}
+							</Row>
+						)}
+						{persona.compAllowance !== undefined && (
+							<Row label={k("allowance")}>
+								{left} {t("account.affiliate.of")} {persona.compAllowance}{" "}
+								{t("account.affiliate.left")}
+							</Row>
+						)}
+						<Row label={k("contact")}>{persona.donorContact?.name}</Row>
 					</dl>
 				</Box>
-				<SectionHeading id="codes">
-					{t("account.donor.codesHeading")}
-				</SectionHeading>
-				<CodeList codes={persona.donorCodes ?? []} />
+				<SectionHeading id="codes">{k("codesHeading")}</SectionHeading>
+				<p className="mb-4 max-w-prose font-mono text-meta text-gray-600">
+					{k("codesIntro")}
+				</p>
+				<CodeList codes={codes} />
+				{kind !== "donor" && (
+					<div className="mt-10">
+						<SectionHeading id="perks">{k("perksHeading")}</SectionHeading>
+						<ul className="flex max-w-prose list-disc flex-col gap-2 pl-5 font-mono text-body text-gray-700">
+							{[1, 2, 3].map((n) => (
+								<li key={n}>{k(`perk${n}`)}</li>
+							))}
+						</ul>
+					</div>
+				)}
 				<div className="mt-8 flex flex-col gap-3 sm:flex-row">
-					<ButtonLink href={href("/account-events")}>
-						{t("account.donor.eventsCta")}
+					<ButtonLink
+						href={href(
+							kind === "volunteer"
+								? mainSite("volunteerHub")
+								: "/account-events",
+						)}
+						external={kind === "volunteer"}
+					>
+						{k("primaryCta")}
 					</ButtonLink>
 					<ButtonLink
 						href={href(mainSite("membership"))}
@@ -605,7 +636,7 @@ function DonorView({ persona }: { persona: Persona }) {
 						{t("account.donor.addMembership")}
 					</ButtonLink>
 				</div>
-				<ReviewNote>{t("account.donor.note")}</ReviewNote>
+				<ReviewNote>{k("note")}</ReviewNote>
 			</WireframeSection>
 		</>
 	);
@@ -620,7 +651,7 @@ function MembershipContent() {
 				{m ? (
 					<MemberView key={persona.key} persona={persona} m={m} />
 				) : persona.donorLevel ? (
-					<DonorView persona={persona} />
+					<AffiliateView persona={persona} />
 				) : (
 					<JoinView persona={persona} />
 				)}

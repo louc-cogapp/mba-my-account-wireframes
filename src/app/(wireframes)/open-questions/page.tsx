@@ -165,9 +165,15 @@ const questions: Item[] = [
 		refs: "R-04",
 	},
 	{
-		title: "Favourite exhibit list",
+		title: "My account theme list",
 		detail:
-			"The exhibit list here is a placeholder. Use the CMS taxonomy. Visual changes per exhibit are for the design phase.",
+			"Four themes for now (Into the Deep, Jellies, Kelp Forest, Sea otters). Confirm whether the list comes from the CMS taxonomy. Visual changes per theme are for the design phase.",
+	},
+	{
+		title: "Board and volunteer comp allowances",
+		detail:
+			"The Ticketing requirements don't say how many complimentary admissions board members or guest passes volunteers get, whether they renew yearly or roll over, or whether volunteers see member events. The wireframes use 4 and 2 as placeholders.",
+		refs: "R-24, Ticketing PDF",
 	},
 ];
 

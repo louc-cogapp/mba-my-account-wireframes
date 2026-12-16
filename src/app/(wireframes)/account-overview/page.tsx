@@ -34,6 +34,9 @@ function statusLine(p: Persona): string {
 		return `${tiers[m.tier].name} ${t("account.home.memberSince")} ${m.memberSince}`;
 	}
 	if (m?.status === "lapsed") return t("account.home.formerMember");
+	if (p.affiliation === "board") return t("account.home.board");
+	if (p.affiliation === "volunteer")
+		return `${p.donorLevel} ${t("account.home.volunteerSince")} ${p.volunteerSince}`;
 	if (p.donorLevel) return `${p.donorLevel} ${t("account.home.donor")}`;
 	return t("account.home.guest");
 }
@@ -150,10 +153,14 @@ function Greeting({ persona }: { persona: Persona }) {
 			</p>
 
 			<div className="mt-6">
-				<ScopeMark label="Favourite exhibit">
+				<ScopeMark label="My account theme">
 					<ImagePlaceholder
 						aspect="16/7"
-						label={`[${t("account.home.heroFor")} ${exhibit.name} · ${t("account.home.effects.short")} ${t(`account.home.effects.level${level}`)}]`}
+						label={
+							persona.showEffects
+								? `[${t("account.home.heroFor")} ${exhibit.name} · ${t("account.home.effects.short")} ${t(`account.home.effects.level${level}`)}]`
+								: `[${t("account.home.heroFor")} ${exhibit.name}]`
+						}
 						className="border border-gray-300 lg:max-h-72 lg:w-full"
 					/>
 					<div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -170,14 +177,16 @@ function Greeting({ persona }: { persona: Persona }) {
 							</Link>
 						)}
 						<Link
-							href={href("/account-profile#favourite")}
+							href={href("/account-profile#theme")}
 							className="font-mono text-meta underline"
 						>
 							{t("account.home.changeExhibit")}
 						</Link>
 					</div>
 				</ScopeMark>
-				<EffectsSlider level={level} onChange={setLevel} reduced={reduced} />
+				{persona.showEffects && (
+					<EffectsSlider level={level} onChange={setLevel} reduced={reduced} />
+				)}
 			</div>
 		</WireframeSection>
 	);
@@ -271,11 +280,17 @@ function QuickActions({ persona }: { persona: Persona }) {
 					to: href("/account-membership#manage"),
 					ext: false,
 				}
-			: {
-					label: t("account.home.donate"),
-					to: href(mainSite("donate")),
-					ext: true,
-				},
+			: persona.affiliation === "board" || persona.affiliation === "volunteer"
+				? {
+						label: t(`account.${persona.affiliation}.codesHeading`),
+						to: href("/account-membership#codes"),
+						ext: false,
+					}
+				: {
+						label: t("account.home.donate"),
+						to: href(mainSite("donate")),
+						ext: true,
+					},
 	];
 	return (
 		<WireframeSection label="Quick actions" className="mt-10">

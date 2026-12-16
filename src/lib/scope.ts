@@ -45,13 +45,13 @@ export const scope: Record<string, ScopeEntry> = {
 		mvp: true,
 		note: "Message varies by membership type",
 	},
-	"account-overview/Favourite exhibit": {
+	"account-overview/My account theme": {
 		mvp: false,
 		note: "Delight: launch candidate. Visual treatment in design phase",
 	},
 	"account-overview/Effects slider": {
 		mvp: false,
-		note: "Delight: controls exhibit visual effects (design phase). Starts at lowest level with reduced motion",
+		note: "Delight: controls theme visual effects (design phase). Shown only for the 'Individual member, show slider' persona. Starts at lowest level with reduced motion",
 	},
 	"account-overview/Lapsed banner": {
 		mvp: true,
@@ -116,6 +116,10 @@ export const scope: Record<string, ScopeEntry> = {
 		mvp: true,
 		note: "R-24, non-member donors",
 	},
+	"account-membership/Affiliate benefits": {
+		mvp: true,
+		note: "R-24 (board). Volunteers: confirm scope. Comp allowances are placeholders",
+	},
 
 	// ── Orders ─────────────────────────────────────────────────────────
 	"account-orders/Upcoming visits": {
@@ -172,9 +176,9 @@ export const scope: Record<string, ScopeEntry> = {
 	"account-profile/Recurring payments": { mvp: true, note: "R-12" },
 	"account-profile/Contact preferences": { mvp: true, note: "R-10" },
 	"account-profile/SMS sign-up": { mvp: false, note: "R-15" },
-	"account-profile/Favourite exhibit": {
+	"account-profile/My account theme": {
 		mvp: false,
-		note: "Delight: launch candidate",
+		note: "Delight: launch candidate. Four themes to start",
 	},
 	"account-profile/Donor relations contact": {
 		mvp: false,
