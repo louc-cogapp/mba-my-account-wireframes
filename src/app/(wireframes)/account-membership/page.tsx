@@ -41,14 +41,39 @@ import { ScopePage } from "@/providers/ScopeProvider";
 
 // ── Shared: codes list ───────────────────────────────────────────────
 
-function CodeList({ codes }: { codes: RedemptionCode[] }) {
-	const available = codes.filter((c) => c.status === "available");
-	const used = codes.filter((c) => c.status !== "available");
+function CodeList({
+	codes,
+	limit,
+}: {
+	codes: RedemptionCode[];
+	/** Show this many of each list, with a "Show all" button for the rest. */
+	limit?: number;
+}) {
+	const [showAll, setShowAll] = useState({ available: false, used: false });
+	const allAvailable = codes.filter((c) => c.status === "available");
+	const allUsed = codes.filter((c) => c.status !== "available");
+	const cut = (list: RedemptionCode[], all: boolean) =>
+		limit && !all ? list.slice(0, limit) : list;
+	const available = cut(allAvailable, showAll.available);
+	const used = cut(allUsed, showAll.used);
+	const more = (list: RedemptionCode[], key: "available" | "used") =>
+		limit && list.length > limit ? (
+			<button
+				type="button"
+				onClick={() => setShowAll((s) => ({ ...s, [key]: !s[key] }))}
+				aria-expanded={showAll[key]}
+				className="mt-3 font-mono text-meta underline"
+			>
+				{showAll[key]
+					? t("account.codes.showFewer")
+					: `${t("account.codes.showAll")} ${list.length}`}
+			</button>
+		) : null;
 	return (
 		<div className="flex flex-col gap-6">
 			<div>
 				<h3 className="mb-2 font-mono text-card font-medium">
-					{t("account.codes.available")} ({available.length})
+					{t("account.codes.available")} ({allAvailable.length})
 				</h3>
 				<ul className="flex flex-col gap-2">
 					{available.map((c) => (
@@ -71,11 +96,12 @@ function CodeList({ codes }: { codes: RedemptionCode[] }) {
 						</li>
 					))}
 				</ul>
+				{more(allAvailable, "available")}
 			</div>
-			{used.length > 0 && (
+			{allUsed.length > 0 && (
 				<div>
 					<h3 className="mb-2 font-mono text-card font-medium">
-						{t("account.codes.used")} ({used.length})
+						{t("account.codes.used")} ({allUsed.length})
 					</h3>
 					<ul className="flex flex-col border border-gray-300">
 						{used.map((c) => (
@@ -95,6 +121,7 @@ function CodeList({ codes }: { codes: RedemptionCode[] }) {
 							</li>
 						))}
 					</ul>
+					{more(allUsed, "used")}
 				</div>
 			)}
 		</div>
@@ -616,7 +643,7 @@ function AffiliateView({ persona }: { persona: Persona }) {
 				<p className="mb-4 max-w-prose font-mono text-meta text-gray-600">
 					{k("codesIntro")}
 				</p>
-				<CodeList codes={codes} />
+				<CodeList codes={codes} limit={3} />
 				{kind !== "donor" && (
 					<div className="mt-10">
 						<SectionHeading id="perks">{k("perksHeading")}</SectionHeading>

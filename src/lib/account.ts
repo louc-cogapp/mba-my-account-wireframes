@@ -866,35 +866,9 @@ export const personas: Persona[] = [
 			email: "mreyes@mbayaq.org",
 			phone: "(831) 555-0102",
 		},
-		compAllowance: 4,
-		compCodes: [
-			{
-				code: "B-CMP10231",
-				label: "Complimentary admission",
-				status: "available",
-				expires: "Dec 31, 2027",
-			},
-			{
-				code: "B-CMP10232",
-				label: "Complimentary admission",
-				status: "available",
-				expires: "Dec 31, 2027",
-			},
-			{
-				code: "B-CMP10230",
-				label: "Complimentary admission",
-				status: "redeemed",
-				expires: "Dec 31, 2027",
-				redeemedOn: "Nov 14, 2026",
-			},
-			{
-				code: "B-CMP10229",
-				label: "Complimentary admission",
-				status: "redeemed",
-				expires: "Dec 31, 2027",
-				redeemedOn: "Nov 14, 2026",
-			},
-		],
+		compAllowance: 36,
+		compResets: "Jan 1, 2027",
+		compCodes: compTickets("B-TKT", 36, 9, "Dec 31, 2026"),
 		visits: [],
 		reservations: [{ eventId: "packards-evening", tickets: 2 }],
 		attended: ["holiday-2026"],
@@ -975,6 +949,25 @@ export const personas: Persona[] = [
 		favouriteExhibit: "sea-otters",
 	},
 ];
+
+/** Generate a year's complimentary tickets, the first `used` redeemed. */
+function compTickets(
+	prefix: string,
+	total: number,
+	used: number,
+	expires: string,
+): RedemptionCode[] {
+	const dates = ["Nov 14, 2026", "Sep 5, 2026", "Jun 20, 2026", "Mar 8, 2026"];
+	return Array.from({ length: total }, (_, i) => ({
+		code: `${prefix}${String(30100 + i)}`,
+		label: "Complimentary ticket: 1 general admission",
+		status: i < used ? ("redeemed" as const) : ("available" as const),
+		expires,
+		...(i < used
+			? { redeemedOn: dates[Math.floor(i / 3) % dates.length] }
+			: {}),
+	}));
+}
 
 export const defaultPersona: PersonaKey = "family-primary";
 
