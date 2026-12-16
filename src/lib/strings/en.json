@@ -625,5 +625,7 @@
 	"mainSite.dest.schedule": "Daily schedule",
 	"mainSite.dest.exhibits": "Exhibit page",
 	"account.join.compareCta": "Compare levels and join",
-	"account.join.note": "Toned down for logged-in non-members: no hero, no spend comparison, one secondary CTA to the main site's membership page. 'Fits your recent visits' tag kept as a light hint. Linking an existing membership moved to the top, as it's a service, not a sell."
+	"account.join.note": "Toned down for logged-in non-members: no hero, no spend comparison, one secondary CTA to the main site's membership page. 'Fits your recent visits' tag kept as a light hint. Linking an existing membership moved to the top, as it's a service, not a sell.",
+	"account.home.member": "member",
+	"account.home.volunteer": "Volunteer"
 }

@@ -29,16 +29,14 @@ import {
 } from "@/providers/AccountProvider";
 import { ScopePage } from "@/providers/ScopeProvider";
 
+/** One value only: the person's membership level or relationship. */
 function statusLine(p: Persona): string {
 	const m = p.membership;
-	if (m && m.status !== "lapsed") {
-		return `${tiers[m.tier].name} ${t("account.home.memberSince")} ${m.memberSince}`;
-	}
 	if (m?.status === "lapsed") return t("account.home.formerMember");
+	if (m) return `${tiers[m.tier].name} ${t("account.home.member")}`;
 	if (p.affiliation === "board") return t("account.home.board");
-	if (p.affiliation === "volunteer")
-		return `${p.donorLevel} ${t("account.home.volunteerSince")} ${p.volunteerSince}`;
-	if (p.donorLevel) return `${p.donorLevel} ${t("account.home.donor")}`;
+	if (p.affiliation === "volunteer") return t("account.home.volunteer");
+	if (p.donorLevel) return p.donorLevel;
 	return t("account.home.guest");
 }
 
@@ -138,7 +136,7 @@ function Greeting({ persona }: { persona: Persona }) {
 			setLevel(0);
 		}
 	}, []);
-	const href = useAccountHref();
+	const _href = useAccountHref();
 	const exhibit = exhibits.find((e) => e.key === fav) ?? exhibits[0];
 
 	return (
@@ -164,26 +162,6 @@ function Greeting({ persona }: { persona: Persona }) {
 						}
 						className="border border-gray-300 lg:max-h-72 lg:w-full"
 					/>
-					<div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-						<span className="font-mono text-meta text-gray-500">
-							{t("account.home.yourExhibit")}{" "}
-							<strong className="text-gray-900">{exhibit.name}</strong>
-						</span>
-						{exhibit.cam && (
-							<Link
-								href={href(mainSite("cams"))}
-								className="font-mono text-meta underline"
-							>
-								{t("account.home.watch")} {exhibit.cam} &#8599;
-							</Link>
-						)}
-						<Link
-							href={href("/account-profile#theme")}
-							className="font-mono text-meta underline"
-						>
-							{t("account.home.changeExhibit")}
-						</Link>
-					</div>
 				</ScopeMark>
 				{persona.showEffects && (
 					<EffectsSlider level={level} onChange={setLevel} reduced={reduced} />
