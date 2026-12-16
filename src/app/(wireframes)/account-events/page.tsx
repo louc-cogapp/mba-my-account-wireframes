@@ -242,7 +242,7 @@ function ExtraCta({ member, cta }: { member: boolean; cta: string }) {
 
 function EventsContent() {
 	const persona: Persona = usePersona();
-	const _href = useAccountHref();
+	const href = useAccountHref();
 	const [extra, setExtra] = useState<{ eventId: string; tickets: number }[]>(
 		[],
 	);
@@ -341,6 +341,14 @@ function EventsContent() {
 							);
 						})}
 					</ul>
+					<ButtonLink
+						href={href(mainSite("events"))}
+						variant="secondary"
+						className="mt-8 w-full sm:w-auto"
+						external
+					>
+						{t("account.events.allOnSite")}
+					</ButtonLink>
 				</WireframeSection>
 
 				<WireframeSection

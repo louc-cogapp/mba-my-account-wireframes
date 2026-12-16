@@ -648,5 +648,6 @@
 	"otp.code.noEmail": "No email? Check your spam folder, or",
 	"otp.code.resend": "send a new code",
 	"otp.code.changeEmail": "Use a different email",
-	"otp.code.note": "Code length, expiry (10 minutes), resend limits and the 30-day remembered device are placeholders to confirm with the developers. Shared or public computers: people untick Remember this device."
+	"otp.code.note": "Code length, expiry (10 minutes), resend limits and the 30-day remembered device are placeholders to confirm with the developers. Shared or public computers: people untick Remember this device.",
+	"account.events.allOnSite": "All member and donor events"
 }
