@@ -175,9 +175,12 @@ function HistoryRow({ item }: { item: HistoryItem }) {
 		<details className="group">
 			<summary className="flex cursor-pointer items-start justify-between gap-3 px-4 py-3 hover:bg-gray-50">
 				<span className="flex min-w-0 flex-col gap-1">
-					<span className="flex flex-wrap items-center gap-2">
-						<Tag>{t(`account.orders.type.${item.type}`)}</Tag>
-						{v && !v.past && <Tag>{t("account.orders.upcomingTag")}</Tag>}
+					<span>
+						<Tag>
+							{v && !v.past
+								? t("account.orders.upcomingTag")
+								: t(`account.orders.type.${item.type}`)}
+						</Tag>
 					</span>
 					<span className="font-mono text-body">{item.title}</span>
 					<span className="font-mono text-meta tabular-nums text-gray-500">

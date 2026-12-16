@@ -380,11 +380,12 @@ function EventsTeaser({ persona }: { persona: Persona }) {
 						<li key={e.id} className="flex flex-col border border-gray-300">
 							<ImagePlaceholder aspect="16/9" label={`[${e.title}]`} />
 							<div className="flex flex-1 flex-col gap-2 p-4">
-								<div className="flex flex-wrap gap-2">
-									<Tag>{t(`account.events.kind.${e.kind}`)}</Tag>
-									{access === "reserved" && (
-										<Tag>{t("account.events.reservedTag")}</Tag>
-									)}
+								<div>
+									<Tag>
+										{access === "reserved"
+											? t("account.events.reservedTag")
+											: t(`account.events.kind.${e.kind}`)}
+									</Tag>
 								</div>
 								<p className="font-mono text-card font-medium leading-snug">
 									{e.title}
@@ -392,16 +393,17 @@ function EventsTeaser({ persona }: { persona: Persona }) {
 								<p className="font-mono text-meta tabular-nums text-gray-500">
 									{e.date}
 								</p>
-								<Link
+								<ButtonLink
 									href={href(`/account-events#${e.id}`)}
-									className="mt-auto font-mono text-meta underline"
+									variant={access === "eligible" ? "primary" : "secondary"}
+									className="mt-auto w-full sm:w-auto"
 								>
 									{access === "join"
-										? t("account.events.membersOnlyLink")
+										? t("account.events.joinCta")
 										: access === "reserved"
 											? t("account.events.viewReservation")
 											: t("account.events.reserveLink")}
-								</Link>
+								</ButtonLink>
 							</div>
 						</li>
 					);

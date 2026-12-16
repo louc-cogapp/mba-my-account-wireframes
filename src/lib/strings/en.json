@@ -265,11 +265,11 @@
 	"account.events.addCalendar": "Add to calendar",
 	"account.events.reserve": "Reserve tickets",
 	"account.events.rsvp": "RSVP",
-	"account.events.reserveLink": "Reserve",
+	"account.events.reserveLink": "Reserve tickets",
 	"account.events.viewReservation": "View reservation",
 	"account.events.membersOnlyLink": "Members only",
 	"account.events.upgradeLine": "For Packards' Circle and donors.",
-	"account.events.upgradeCta": "Find out about giving",
+	"account.events.upgradeCta": "Ways to give",
 	"account.events.joinLine": "Members only.",
 	"account.events.joinCta": "Become a member",
 	"account.events.reserveTitle": "Reserve tickets",
@@ -627,5 +627,8 @@
 	"account.join.compareCta": "Compare levels and join",
 	"account.join.note": "Toned down for logged-in non-members: no hero, no spend comparison, one secondary CTA to the main site's membership page. 'Fits your recent visits' tag kept as a light hint. Linking an existing membership moved to the top, as it's a service, not a sell.",
 	"account.home.member": "member",
-	"account.home.volunteer": "Volunteer"
+	"account.home.volunteer": "Volunteer",
+	"account.events.liveCta": "Watch Aquarium Live",
+	"account.events.shorelinesCta": "Read Shorelines",
+	"mainSite.dest.live": "Aquarium Live / Shorelines (members)"
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Suspense, useState } from "react";
 import AccountShell, { mainSite } from "@/components/account/AccountShell";
 import {
@@ -161,14 +160,17 @@ function EventAction({
 	onReserve: () => void;
 }) {
 	const href = useAccountHref();
+	// One direct CTA per card, always a button. Context goes in the line above.
 	if (access === "reserved") {
 		return (
-			<p className="font-mono text-meta">
-				<strong>
+			<div className="flex flex-col gap-2">
+				<p className="font-mono text-meta">
 					{t("account.events.reservedFor")} {tickets}
-				</strong>{" "}
-				· <span className="underline">{t("account.events.addCalendar")}</span>
-			</p>
+				</p>
+				<Button variant="secondary" className="w-full sm:w-auto">
+					{t("account.events.addCalendar")}
+				</Button>
+			</div>
 		);
 	}
 	if (access === "eligible") {
@@ -182,21 +184,48 @@ function EventAction({
 	}
 	if (access === "upgrade") {
 		return (
-			<p className="font-mono text-meta text-gray-600">
-				{t("account.events.upgradeLine")}{" "}
-				<Link href={href(mainSite("donate"))} className="underline">
-					{t("account.events.upgradeCta")} &#8599;
-				</Link>
-			</p>
+			<div className="flex flex-col gap-2">
+				<p className="font-mono text-meta text-gray-600">
+					{t("account.events.upgradeLine")}
+				</p>
+				<ButtonLink
+					href={href(mainSite("donate"))}
+					variant="secondary"
+					className="w-full sm:w-auto"
+					external
+				>
+					{t("account.events.upgradeCta")}
+				</ButtonLink>
+			</div>
 		);
 	}
 	return (
-		<p className="font-mono text-meta text-gray-600">
-			{t("account.events.joinLine")}{" "}
-			<Link href={href("/account-membership")} className="underline">
+		<div className="flex flex-col gap-2">
+			<p className="font-mono text-meta text-gray-600">
+				{t("account.events.joinLine")}
+			</p>
+			<ButtonLink
+				href={href("/account-membership")}
+				variant="secondary"
+				className="w-full sm:w-auto"
+			>
 				{t("account.events.joinCta")}
-			</Link>
-		</p>
+			</ButtonLink>
+		</div>
+	);
+}
+
+function ExtraCta({ member, cta }: { member: boolean; cta: string }) {
+	const href = useAccountHref();
+	return (
+		<ButtonLink
+			href={member ? href(mainSite("live")) : href("/account-membership")}
+			variant="secondary"
+			className="mt-4 w-full sm:w-auto"
+			external={member}
+		>
+			{member ? cta : t("account.events.joinCta")}
+		</ButtonLink>
 	);
 }
 
@@ -273,15 +302,15 @@ function EventsContent() {
 								>
 									<ImagePlaceholder aspect="16/9" label={`[${e.title}]`} />
 									<div className="flex flex-1 flex-col gap-2 p-4">
-										<div className="flex flex-wrap gap-2">
+										<div>
 											<Tag>{t(`account.events.kind.${e.kind}`)}</Tag>
-											{e.note && <Tag>{e.note}</Tag>}
 										</div>
 										<h3 className="font-mono text-card font-medium leading-snug">
 											{e.title}
 										</h3>
 										<p className="font-mono text-meta tabular-nums text-gray-500">
 											{e.date}
+											{e.note && access !== "upgrade" ? ` · ${e.note}` : ""}
 										</p>
 										<p className="font-mono text-meta text-gray-600">
 											{e.description}
@@ -318,21 +347,12 @@ function EventsContent() {
 							<p className="mt-2 font-mono text-meta text-gray-600">
 								{t("account.events.liveBody")}
 							</p>
-							{member ? (
-								<ul className="mt-3 flex flex-col gap-1 font-mono text-meta">
-									<li className="underline">{t("account.events.liveNext")}</li>
-									<li className="underline">{t("account.events.livePast")}</li>
-								</ul>
-							) : (
-								<p className="mt-3 font-mono text-meta">
-									<Link
-										href={href("/account-membership")}
-										className="underline"
-									>
-										{t("account.events.joinCta")}
-									</Link>
+							{member && (
+								<p className="mt-2 font-mono text-meta tabular-nums text-gray-500">
+									{t("account.events.liveNext")}
 								</p>
 							)}
+							<ExtraCta member={member} cta={t("account.events.liveCta")} />
 						</Box>
 						<Box className={member ? "" : "border-dashed"}>
 							<Tag>{t("account.events.magazine")}</Tag>
@@ -342,25 +362,10 @@ function EventsContent() {
 							<p className="mt-2 font-mono text-meta text-gray-600">
 								{t("account.events.shorelinesBody")}
 							</p>
-							{member ? (
-								<ul className="mt-3 flex flex-col gap-1 font-mono text-meta">
-									<li className="underline">
-										{t("account.events.shorelinesLatest")}
-									</li>
-									<li className="underline">
-										{t("account.events.shorelinesPast")}
-									</li>
-								</ul>
-							) : (
-								<p className="mt-3 font-mono text-meta">
-									<Link
-										href={href("/account-membership")}
-										className="underline"
-									>
-										{t("account.events.joinCta")}
-									</Link>
-								</p>
-							)}
+							<ExtraCta
+								member={member}
+								cta={t("account.events.shorelinesCta")}
+							/>
 						</Box>
 					</div>
 				</WireframeSection>
